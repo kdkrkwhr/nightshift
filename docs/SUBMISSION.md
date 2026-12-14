@@ -6,11 +6,11 @@
 | 작품명 | **Nightshift** |
 | 팀명 | **kdkrkwhr** |
 | 저장소 | https://github.com/kdkrkwhr/nightshift |
-| 고정 커밋 | tag [`submission-v1`](../../tree/submission-v1) (main 의 제출 시점 커밋) |
+| 고정 커밋 | tag [`submission-v2`](../../tree/submission-v2) (main 의 제출 시점 커밋) |
 | 제출 마감 | 2026-12-21(월) 20:00 KST |
 
 이 문서는 대회가 요구한 **제출물 5가지**가 저장소 어디에 있는지를 한 장으로 정리한 것입니다.
-AIFactory 제출 폼은 파일 1개 업로드(+비공개 메모 500자)만 받으므로, 이 문서·설명서 PDF·실행 기록을 함께 묶어 제출합니다.
+AIFactory 제출 폼은 파일 1개 업로드(+비공개 메모 500자)만 받으므로, 이 문서·설명서 PDF·데모 영상·실행 기록을 함께 묶어 제출합니다.
 
 ## 1. 10쪽 설명서 — 작품명 · 팀명 · 해결하는 문제와 사용 전후
 
@@ -31,14 +31,14 @@ AIFactory 제출 폼은 파일 1개 업로드(+비공개 메모 500자)만 받�
 | 장면 2 정상 작동 | 다른 프로세스에서 `approve` → 스펙 적용 + 카드 NS-001 + PR 초안(dry_run) |
 | 장면 3 중복·정정·거절 중 한 장면 | **정정**(이벤트 003: FAIL 88 → PASS 100) 또는 **거절**(이벤트 004: 효과 0건) 또는 **중복 침묵**(이벤트 007) |
 | 장면 4 결과 | `runs/<run_id>/trace.md` · `docs/TRACES.md` · 보드 카드 |
-| 영상 파일 | 제출 시 함께 첨부(같은 업로드 묶음) |
+| 영상 파일 | [`docs/Nightshift_데모_kdkrkwhr.mp4`](Nightshift_데모_kdkrkwhr.mp4) — 2분 40초, 1280×720, H.264/AAC, 6.1MB (제출 ZIP 에도 같은 파일 첨부) |
 
 ## 3. 소스 저장소의 고정 커밋 · README · 예제 데이터 · 실행 방법
 
 | 무엇 | 어디 |
 |---|---|
-| 고정 커밋 | tag `submission-v1` (아래 "재현" 절차로 그대로 재현) |
-| README (요건 대응표·실행 기록·구조·안전 경계) | [`README.md`](../README.md) |
+| 고정 커밋 | tag `submission-v2` (아래 "재현" 절차로 그대로 재현) |
+| README (문제·동작 방식 4단계·아키텍처·빠른 시작·실행 예시·구조·안전 경계, 8절) | [`README.md`](../README.md) |
 | 예제 이벤트 9건 | `data/events/demo.jsonl` (+ `data/inbox/` 첨부, `data/decisions/demo.json`) |
 | 사용자 프로필 2종 | `data/profile/default.json`, `data/profile/compact.json` |
 | 재현 스크립트 | `scripts/demo.sh`, `scripts/make_demo_repo.py` |

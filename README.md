@@ -101,7 +101,7 @@ Agent Hub 는 카드 스키마와 파일 보드로 연결했습니다. 실제 �
 
 ## Docs & license
 
-설계와 배경은 [`docs/DESIGN.md`](docs/DESIGN.md), 제출용 요약본은 PDF [`docs/Nightshift_설명서_kdkrkwhr.pdf`](docs/Nightshift_설명서_kdkrkwhr.pdf) 에 있습니다. 제출물 5가지가 어디 있는지는 [`docs/SUBMISSION.md`](docs/SUBMISSION.md), 3분 데모 시나리오는 [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md), 산출물 예시는 [`docs/samples/`](docs/samples/README.md) 에 정리했습니다.
+설계와 배경은 [`docs/DESIGN.md`](docs/DESIGN.md), 제출용 요약본은 PDF [`docs/Nightshift_설명서_kdkrkwhr.pdf`](docs/Nightshift_설명서_kdkrkwhr.pdf) 에 있습니다. 2분 40초 데모 영상은 [`docs/Nightshift_데모_kdkrkwhr.mp4`](docs/Nightshift_데모_kdkrkwhr.mp4) 이고, 제출물 5가지가 어디 있는지는 [`docs/SUBMISSION.md`](docs/SUBMISSION.md), 3분 데모 시나리오는 [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md), 산출물 예시는 [`docs/samples/`](docs/samples/README.md) 에 정리했습니다.
 
 크레딧은 제가 만든 두 도구에서 왔습니다. [SpecForge](https://github.com/kdkrkwhr/specforge) 는 스캔과 검증기 원본(MIT)이고, [Agent Hub](https://github.com/kdkrkwhr/agent-hub) 는 칸반과 작업지시서 모델입니다. 판단 엔진은 [LangChain Deep Agents](https://docs.langchain.com/oss/python/deepagents) 와 [LangGraph](https://langchain-ai.github.io/langgraph/) 입니다.
 

@@ -1,4 +1,4 @@
-# Nightshift — 설계 문서 (초안, 10쪽 이내)
+# Nightshift — 설계 문서
 
 > 2026 LangChain Personal Agent Hackathon 출품용 — **작품명: Nightshift**, **팀명: kdkrkwhr**.
 > 이 문서는 "무엇을, 왜 이렇게 만들었는지"만 적습니다.
@@ -47,32 +47,10 @@
 
 ## 3. 아키텍처
 
-```
- event stream (JSONL / webhook)
-        │
-        ▼
- ┌─────────────────────┐   silence / hold  ┌──────────────────────────┐
- │ triage (무개입 게이트)│──────────────────▶│ trace 기록 후 종료        │
- └─────────┬───────────┘                   └──────────────────────────┘
-           │ act
-           ▼
- ┌─────────────────────────────────────────────────────────────────────┐
- │ Deep Agent (create_deep_agent)                                      │
- │  ├ 읽기 도구: repo_scan·repo_read·repo_grep·repo_git_log·            │
- │  │            history_read(이전 실행)·board_read                     │
- │  ├ 작성 도구: draft_spec → staging, verify_spec(SpecForge)           │
- │  └ 승인 필요: apply_spec·publish_card·prepare_pull_request          │
- │                                                                     │
- │  FilesystemBackend(staging)  ·  SqliteSaver(checkpoint)             │
- │  HumanInTheLoopMiddleware(interrupt_on=승인 필요 도구)               │
- └─────────┬───────────────────────────────────────────────────────────┘
-           │ interrupt(승인 요청)
-           ▼
-   approve / reject  ──(Command.resume)──▶ 실행 재개 또는 무변화 종료
-           │
-           ▼
-   effects(sha256 전/후) + trace.json/md
-```
+![Nightshift 아키텍처](assets/architecture.png)
+
+*그림 1. 이벤트가 게이트를 지나 Deep Agent 로 들어가고, 읽기 도구로 근거를 모아 SpecForge 검증을 통과한 스펙을 만든 뒤 승인 게이트에서 멈춥니다. 승인 전에는 실행별 샌드박스(staging) 밖이 열리지 않습니다.*
+
 
 핵심은 **경계가 코드 구조에 새겨져 있다**는 점이다. 모델은 저장소를 읽을 수 있지만 쓸 수 없고,
 쓸 수 있는 곳은 실행별 스테이징뿐이며, 바깥 세 개의 도구는 그래프가 인터럽트 없이는 실행하지 않는다.

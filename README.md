@@ -42,7 +42,7 @@ Nightshift 는 그 지점을 맡습니다.
 | **무개입 · 승인 후 실행 · 승인 거절** | 무개입 2건(중복·기존 기능), 승인 2건(실행 완료), 거절 1건(반영 0), 보류 2건(질문/권한 밖) | 아래 표, `docs/samples/` |
 | **핵심 실행 기록 5건 이상 + 상세 Trace** | 9건. 실행마다 `trace.json`(전체 메시지·도구 인자·검증 결과·승인·sha256 변화) + `trace.md` | `runs/<run_id>/trace.*`, `docs/TRACES.md` |
 | **개인화 (선호·이력·목표)** | 프로필이 **실행 여부·카드 레인·스펙 상세·검증 모드**를 바꾸고, 거절이 이력으로 바뀌어 다음 유사 요청을 보류. 목표는 스펙에 표시 | §4, `data/profile/*.json`, `src/nightshift/profile.py` |
-| **제출물 초안** | README, 예제 데이터, 재현 스크립트(`scripts/demo.sh`), 설명서(`docs/DESIGN.md` 10쪽 이내), 3분 데모 시나리오(`docs/DEMO_SCRIPT.md`) | 이 저장소 |
+| **제출물 초안** | README, 예제 데이터, 재현 스크립트(`scripts/demo.sh`), 설명서 [`docs/DESIGN.md`](docs/DESIGN.md) 와 PDF [`docs/Nightshift_설명서_kdkrkwhr.pdf`](docs/Nightshift_설명서_kdkrkwhr.pdf) (5쪽), 3분 데모 시나리오(`docs/DEMO_SCRIPT.md`) | 이 저장소 |
 
 ## 3. 실제 실행 기록 (9건, 전부 이 저장소에서 재현 가능)
 

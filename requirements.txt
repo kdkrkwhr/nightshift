@@ -1,0 +1,13 @@
+# 실행에 필요한 패키지 (Python 3.10+)
+deepagents>=0.7.40
+langgraph>=1.0
+langchain>=1.0
+langchain-core>=1.0
+langgraph-checkpoint-sqlite>=3.0
+
+# 테스트
+pytest>=8.0
+
+# 실제 LLM 으로 실행할 때 하나를 고르세요.
+# langchain-anthropic>=1.0
+# langchain-openai>=1.0

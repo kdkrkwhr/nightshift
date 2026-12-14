@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "intents": [
+    {
+      "key": "partial_refund",
+      "phrases": ["부분 환불", "부분환불", "부분 반환", "partial refund", "일부 금액만"],
+      "symbols": ["refund", "partial_reversal", "partial_refund"]
+    },
+    {
+      "key": "transfer_cancel",
+      "phrases": ["송금 취소", "취소 api", "취소 기능", "cancel api"],
+      "symbols": ["cancel_transfer"]
+    },
+    {
+      "key": "response_schema",
+      "phrases": ["응답 스키마", "response schema", "응답 필드"],
+      "symbols": ["response_schema"]
+    },
+    {
+      "key": "ledger_export",
+      "phrases": ["내보내기", "export", "csv"],
+      "symbols": ["export_csv", "to_csv"]
+    }
+  ],
+  "protected_patterns": [
+    "*.lock",
+    "uv.lock",
+    "requirements.txt",
+    "package-lock.json",
+    "poetry.lock",
+    ".env",
+    "*.pem",
+    "*.key"
+  ]
+}

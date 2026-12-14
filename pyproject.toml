@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nightshift"
+version = "0.1.0"
+description = "Event-driven personal agent: SpecForge verification + Agent Hub handoff, with LangChain Deep Agents as the judgment engine"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+  "deepagents>=0.7.40",
+  "langgraph>=1.0",
+  "langchain>=1.0",
+  "langchain-core>=1.0",
+  "langgraph-checkpoint-sqlite>=3.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+anthropic = ["langchain-anthropic>=1.0"]
+openai = ["langchain-openai>=1.0"]
+
+[project.scripts]
+nightshift = "nightshift.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

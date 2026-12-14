@@ -1,0 +1,10 @@
+[project]
+name = "pulse-ledger"
+version = "0.3.0"
+description = "Append-only ledger for internal transfers"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+.env
+
+# cloned reference projects (git clone kdkrkwhr/specforge refs/specforge)
+refs/
+
+# generated demo state
+work/
+runs/
+state/
+board/
+outbox/
+
+# packaging
+*.egg-info/

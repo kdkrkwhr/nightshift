@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "lanes": [
+    "inbox",
+    "planned",
+    "in_progress",
+    "blocked",
+    "done"
+  ],
+  "cards": [
+    {
+      "id": "NS-001",
+      "title": "Task Specification: partial refund for pulse-ledger",
+      "lane": "planned",
+      "assignee": "coding-agent",
+      "created_by": "nightshift",
+      "created_at": "2026-12-14T17:59:13+09:00",
+      "risk": "low",
+      "event_id": "evt-2026-12-14-001",
+      "run_id": "run-20261214-175912-001",
+      "spec_path": "specs/2026-12-14-partial-refund.md",
+      "workorder_path": "board/cards/NS-001.md",
+      "verification": {
+        "verdict": "PASS",
+        "score": 100
+      },
+      "tags": [
+        "partial_refund"
+      ]
+    },
+    {
+      "id": "NS-002",
+      "title": "Task Specification: partial refund v2 (amount required, v2 router)",
+      "lane": "planned",
+      "assignee": "coding-agent",
+      "created_by": "nightshift",
+      "created_at": "2026-12-14T17:59:16+09:00",
+      "risk": "low",
+      "event_id": "evt-2026-12-14-003",
+      "run_id": "run-20261214-175915-003",
+      "spec_path": "specs/2026-12-14-partial-refund-v2.md",
+      "workorder_path": "board/cards/NS-002.md",
+      "verification": {
+        "verdict": "PASS",
+        "score": 100
+      },
+      "tags": [
+        "partial_refund"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "user": {
+    "name": "김동기",
+    "handle": "@kdkrkwhr",
+    "role": "백엔드/AI 엔지니어, 플랫폼 팀 리더"
+  },
+  "goals": [
+    "짧고 실행 가능한 스펙을 빠르게 받는다",
+    "스펙은 인박스로 받아 직접 고른 뒤 진행한다"
+  ],
+  "preferences": {
+    "quiet_hours": null,
+    "verify_mode": "plain",
+    "spec_detail": "compact",
+    "default_lane": "inbox",
+    "assignee": "codex",
+    "ask_before_assuming": false
+  },
+  "history": {
+    "rejected_intents_days": 7
+  }
+}

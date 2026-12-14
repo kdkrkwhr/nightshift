@@ -15,6 +15,10 @@ anything outside its sandbox changes. It never pushes: the PR step is a dry-run 
 
 ---
 
+![Nightshift 아키텍처: Event → Triage gate → Deep Agent → Human approval, 모든 실행은 Trace 로 기록](docs/assets/architecture.png)
+
+*이벤트가 무개입 게이트를 지나고, Deep Agent 가 스펙을 쓰고 SpecForge 검증을 통과한 뒤, 사람이 승인하기 전에는 저장소·보드·PR 초안이 바뀌지 않습니다. 모든 실행은 Trace 로 남습니다.*
+
 ## The problem
 
 에이전트에게 일을 맡기려면 매번 채팅을 열어 상황을 설명해야 합니다. 그런데 실제 업무는 묻지 않아도 도착합니다.
@@ -31,12 +35,7 @@ Nightshift 는 이 세 가지를 구조로 막습니다.
 
 ## Architecture
 
-```text
-이벤트 도착 → 무개입 게이트 → Deep Agent(읽기 → 스펙 → 검증 루프) → 사람 승인 → 외부 반영 → Trace
-              (침묵/보류)                                    (승인/거절)
-```
-
-읽기 도구 6개(`repo_scan`, `repo_read`, `repo_grep`, `repo_git_log`, `history_read`, `board_read`)로 원문과 이전 실행 상태를 조회하고, 스펙 작성과 검증 루프를 거쳐 Agent Hub 카드와 PR 초안까지 만듭니다.
+읽기 도구 6개(`repo_scan`, `repo_read`, `repo_grep`, `repo_git_log`, `history_read`, `board_read`)로 원문과 이전 실행 상태를 조회하고, 스펙 작성과 검증 루프를 거쳐 Agent Hub 카드와 PR 초안까지 만듭니다. 도구 구성과 게이트 판정·승인 배치까지 담은 상세 아키텍처는 [`docs/DESIGN.md`](docs/DESIGN.md) §3에 있습니다.
 
 ## Quick start
 

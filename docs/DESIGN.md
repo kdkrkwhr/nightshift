@@ -1,6 +1,7 @@
 # Nightshift — 설계 문서 (초안, 10쪽 이내)
 
-> 2026 LangChain Personal Agent Hackathon 출품용. 이 문서는 "무엇을, 왜 이렇게 만들었는지"만 적습니다.
+> 2026 LangChain Personal Agent Hackathon 출품용 — **작품명: Nightshift**, **팀명: kdkrkwhr**.
+> 이 문서는 "무엇을, 왜 이렇게 만들었는지"만 적습니다.
 > 실행 방법과 결과 표는 `README.md`, 3분 시연은 `docs/DEMO_SCRIPT.md` 에 있습니다.
 
 ## 0. 한 줄 요약

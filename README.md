@@ -1,5 +1,9 @@
 # 🌙 Nightshift
 
+> **2026 LangChain Personal Agent Hackathon 출품작**
+> - 작품명: **Nightshift**
+> - 팀명: **kdkrkwhr**
+
 **저장소 이벤트를 대신 처리하는 개인 에이전트** — LangChain **Deep Agents** 를 판단 엔진으로,
 제가 만든 **SpecForge**(스펙 검증기)와 **Agent Hub**(칸반·작업지시서)를 손발로 붙였습니다.
 
@@ -176,6 +180,8 @@ python -m nightshift.cli doctor
 - GitHub push·PR 생성은 의도적으로 넣지 않았습니다(승인 이후에도 사람이 실행).
 
 ## 11. 크레딧
+
+- **팀명 kdkrkwhr** · **작품명 Nightshift** — 2026 LangChain Personal Agent Hackathon 출품작
 
 - [SpecForge](https://github.com/kdkrkwhr/specforge) — 스캔·검증기 원본(MIT)
 - [Agent Hub](https://github.com/kdkrkwhr/agent-hub) — 칸반/작업지시서 모델

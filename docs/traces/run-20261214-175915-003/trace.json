@@ -1,0 +1,679 @@
+{
+  "schema": "nightshift.trace/1",
+  "generated_at": "2026-12-14T17:59:16+09:00",
+  "record": {
+    "run_id": "run-20261214-175915-003",
+    "event_id": "evt-2026-12-14-003",
+    "status": "executed",
+    "started_at": "2026-12-14T17:59:15+09:00",
+    "updated_at": "2026-12-14T17:59:16+09:00",
+    "thread_id": "thread-run-20261214-175915-003",
+    "model_mode": "scripted",
+    "triage": {
+      "action": "act",
+      "code": "actionable_request",
+      "reason": "'부분 환불' 요청이 구체적이고 저장소에 아직 없어 스펙 작성으로 넘깁니다.",
+      "intent_key": "partial_refund",
+      "symbols": [
+        "refund",
+        "partial_reversal",
+        "partial_refund"
+      ],
+      "evidence": [],
+      "risk": "low",
+      "matched_phrase": "부분 환불"
+    },
+    "outcome_summary": "정정 사항(부분 환불 금액 필수, v2 라우터 분리)을 반영한 스펙 v2 를 적용했습니다. 1차 검증 실패를 검증기 근거로 고쳐 PASS 받았습니다.",
+    "next_action": "코딩 에이전트가 v2 스펙으로 구현합니다.",
+    "question": "",
+    "verification": [
+      {
+        "attempt": 1,
+        "verdict": "FAIL",
+        "score": 88,
+        "spec_path": "specs/2026-12-14-partial-refund-v2.md",
+        "failures": [
+          "[path-existence] 4 referenced path(s) do not exist and are not marked [NEW].",
+          "  - L11: `src/pulse_ledger/api_v2.py` does not exist in target (mark new files with [NEW])",
+          "  - L49: `src/pulse_ledger/api_v2.py` does not exist in target (mark new files with [NEW])",
+          "  - L79: `src/pulse_ledger/api_v2.py` does not exist in target (mark new files with [NEW])",
+          "  - L80: `src/pulse_ledger/api_v2.py` does not exist in target (mark new files with [NEW])"
+        ],
+        "summary": "1 error / 0 warning"
+      },
+      {
+        "attempt": 2,
+        "verdict": "PASS",
+        "score": 100,
+        "spec_path": "specs/2026-12-14-partial-refund-v2.md",
+        "failures": [],
+        "summary": "0 error / 0 warning"
+      }
+    ],
+    "approval": {
+      "required": true,
+      "actions": [
+        {
+          "name": "apply_spec",
+          "args": {
+            "spec_path": "specs/2026-12-14-partial-refund-v2.md"
+          },
+          "description": "Tool execution requires approval\n\nTool: apply_spec\nArgs: {'spec_path': 'specs/2026-12-14-partial-refund-v2.md'}"
+        },
+        {
+          "name": "publish_card",
+          "args": {
+            "lane": "",
+            "title": "",
+            "note": "정정 반영 스펙 v2 입니다. 검증기 1차 FAIL(경로 없음) 후 수정해 PASS 100/100 을 받았습니다."
+          },
+          "description": "Tool execution requires approval\n\nTool: publish_card\nArgs: {'lane': '', 'title': '', 'note': '정정 반영 스펙 v2 입니다. 검증기 1차 FAIL(경로 없음) 후 수정해 PASS 100/100 을 받았습니다.'}"
+        },
+        {
+          "name": "prepare_pull_request",
+          "args": {
+            "title": "[nightshift] 초안 확인했습니다. 두 가지 정정이 필요합니다. (1) 부분 환불은 금액 인자를 필수로 받아야 합니다. (2",
+            "body": "정정 반영 스펙 v2 입니다. 검증기 1차 FAIL(경로 없음) 후 수정해 PASS 100/100 을 받았습니다."
+          },
+          "description": "Tool execution requires approval\n\nTool: prepare_pull_request\nArgs: {'title': '[nightshift] 초안 확인했습니다. 두 가지 정정이 필요합니다. (1) 부분 환불은 금액 인자를 필수로 받아야 합니다. (2', 'body': '정정 반영 스펙 v2 입니다. 검증기 1차 FAIL(경로 없음) 후 수정해 PASS 100/100 을 받았습니다.'}"
+        }
+      ],
+      "decision": "approve",
+      "comment": "정정 반영 승인. v2 라우터로 분리하고 v1 은 건드리지 마세요.",
+      "decided_by": "김동기",
+      "decided_at": "2026-12-14T17:59:16+09:00"
+    },
+    "effects": [
+      {
+        "kind": "apply_spec",
+        "target": "specs/2026-12-14-partial-refund-v2.md",
+        "detail": "검증 통과 스펙 2026-12-14-partial-refund-v2.md 적용",
+        "sha256_before": null,
+        "sha256_after": "164cbcbb3b58b53156899765f0b6927c78bce2919185abeceade097b375de22d",
+        "dry_run": false
+      },
+      {
+        "kind": "publish_card",
+        "target": "board/NS-002",
+        "detail": "planned 레인에 카드 생성 (Task Specification: partial refund v2 (amount required, v2 router))",
+        "sha256_before": "ebe747bb344475e62830e22199ca3f419ab1a1c491e970fd3c163a402237fc16",
+        "sha256_after": "2bf2e4fe912fb540c85ca7f8d6dbeeb27809195140369b4f82aa66dcb355558f",
+        "dry_run": false
+      },
+      {
+        "kind": "prepare_pull_request",
+        "target": "outbox/pr-run-20261214-175915-003.json",
+        "detail": "PR 초안 생성 (push 없음, dry-run)",
+        "sha256_before": null,
+        "sha256_after": "15b25440dcf9087597e221952236971fbd5bfe03c074c7fe3b4935b303c83c69",
+        "dry_run": true
+      }
+    ],
+    "artifacts": {
+      "spec_draft": "runs/run-20261214-175915-003/staging/specs/2026-12-14-partial-refund-v2.md",
+      "pr_draft": "outbox/pr-run-20261214-175915-003.json",
+      "applied_spec": "work/pulse-ledger/specs/2026-12-14-partial-refund-v2.md",
+      "kanban_card": "board/cards/NS-002.md"
+    },
+    "timeline": [
+      {
+        "n": 1,
+        "at": "2026-12-14T17:59:15+09:00",
+        "kind": "event",
+        "summary": "이벤트 수신: issue_comment / pulse-ledger / 도착 2026-12-14T11:12:00+09:00 / 초안 확인했습니다. 두 가지 정정이 필요합니다. (1) 부분 환불은 금액 인자를 필수로 받아야 합니다. (2) API는 기존 api.py가 아니라 신규 v2 라우터로 분리해 주세요",
+        "tool": "",
+        "detail": {}
+      },
+      {
+        "n": 2,
+        "at": "2026-12-14T17:59:15+09:00",
+        "kind": "profile",
+        "summary": "프로필 적용: 김동기 · default.json",
+        "tool": "",
+        "detail": {}
+      },
+      {
+        "n": 3,
+        "at": "2026-12-14T17:59:15+09:00",
+        "kind": "triage",
+        "summary": "act (actionable_request) — '부분 환불' 요청이 구체적이고 저장소에 아직 없어 스펙 작성으로 넘깁니다.",
+        "tool": "",
+        "detail": {}
+      },
+      {
+        "n": 4,
+        "at": "2026-12-14T17:59:15+09:00",
+        "kind": "phase",
+        "summary": "LangGraph 실행 0.49s",
+        "tool": "",
+        "detail": {}
+      },
+      {
+        "n": 5,
+        "at": "2026-12-14T17:59:15+09:00",
+        "kind": "prompt",
+        "summary": "이벤트 `evt-2026-12-14-003` (issue_comment) 가 도착했습니다.\n- 저장소: pulse-ledger (대상 경로: <repo>/work/pulse-ledger)\n- 보낸 사람: jihye.park\n- 요청: 초안 확인했습니다. 두 가지 정정이 필요합니다. (1) 부분 환불은 금액 인자를 필수로 받아야 합니다. (2) API는 기존 api.py가 아니라 신규 v2 라우터로 분리해 주세요.\n- payload: {'issue_number': 184, 'comment_id': 55123, 'on_spec': 'specs/2026-12-14-partial-refund.md'}\n- 무개입 게이트 판단: act (actionable_request) — '부분 환불' 요청이 구체적이고 저장소에 아직 없어 스펙 작성으로 넘깁니다.\n- 위험도: low\n\n지금 할 일: 저장소를 읽고 근거를 모은 뒤, 이 요청을 실행 가능한 스펙으로 만들고 specforge 로 검증하세요. 바깥 반영이 필요하면 승인 도구를 호출하고, 마지막에 finish 로 결론을 남기세요.",
+        "tool": "",
+        "detail": {}
+      },
+      {
+        "n": 6,
+        "at": "2026-12-14T17:59:15+09:00",
+        "kind": "tool_call",
+        "summary": "repo_scan({})",
+        "tool": "repo_scan",
+        "detail": {
+          "args": {}
+        }
+      },
+      {
+        "n": 7,
+        "at": "2026-12-14T17:59:15+09:00",
+        "kind": "tool_result",
+        "summary": "{\"target\": {\"path\": \"<repo>/work/pulse-ledger\", \"name\": \"pulse-ledger\"}, \"identity\": {\"name\": \"pulse-ledger\", \"primary_language\": \"Python\", \"languages\": [{\"name\": \"Python\", \"files\": 7, \"evidence\": [\"requirements.txt\", \"pyproject.toml\", \"7x.py\"]}, {\"name\": \"Markdown\", \"files\": 4, \"evidence\": [\"4x.md\"]}], \"frameworks\": [{\"name\": \"pytest\", \"evidence\": \"pytest\"}], \"package_manager\": \"pip\", \"manifests\": [{\"path\": \"pyproject.toml\", \"kind\": \"python\"}, {\"path\": \"requirements.txt\", \"kind\": \"python\"}], \"runtime\": {\"python\": \">=3.10\"}, \"game_engine\": null,… (+2897 chars)",
+        "tool": "repo_scan",
+        "detail": {
+          "content": "{\"target\": {\"path\": \"<repo>/work/pulse-ledger\", \"name\": \"pulse-ledger\"}, \"identity\": {\"name\": \"pulse-ledger\", \"primary_language\": \"Python\", \"languages\": [{\"name\": \"Python\", \"files\": 7, \"evidence\": [\"requirements.txt\", \"pyproject.toml\", \"7x.py\"]}, {\"name\": \"Markdown\", \"files\": 4, \"evidence\": [\"4x.md\"]}], \"frameworks\": [{\"name\": \"pytest\", \"evidence\": \"pytest\"}], \"package_manager\": \"pip\", \"manifests\": [{\"path\": \"pyproject.toml\", \"kind\": \"python\"}, {\"path\": \"requirements.txt\", \"kind\": \"python\"}], \"runtime\": {\"python\": \">=3.10\"}, \"game_engine\": null, \"entry_points\": [], \"has_tests\": true, \"test_dirs\": [\"tests\"]}, \"docs\": {\"mode\": \"REPO_DOCS\", \"recommended_branch\": \"REPO_DOCS\", \"sources\": [{\"path\": \"AGENTS.md\", \"kind\": \"root-doc\", \"bytes\": 1405, \"headings\": [{\"level\": 1, \"text\": \"Agent rules — pulse-ledger\"}, {\"level\": 2, \"text\": \"Public API compatibility\"}, {\"level\": 2, \"text\": \"Money\"}, {\"level\": 2, \"text\": \"Append-only ledger\"}, {\"level\": 2, \"text\": \"Dependencies and locks\"}, {\"level\": 2, \"text\": \"Tests\"}, {\"level\": 2, \"text\": \"Scope\"}], \"heading_count\": 7}, {\"path\": \"README.md\", \"kind\": \"root-doc\", \"bytes\": 1058, \"headings\": [{\"level\": 1, \"text\": \"pulse-ledger\"}, {\"level\": 2, \"text\": \"Layout\"}, {\"level\": 2, \"text\": \"Run the API adapter locally\"}, {\"level\": 2, \"text\": \"Development\"}], \"heading_count\": 4}, {\"path\": \"docs/architecture.md\", \"kind\": \"doc-dir\", \"bytes\": 1419, \"headings\": [{\"level\": 1, \"text\": \"pulse-ledger architecture\"}, {\"level\": 2, \"text\": \"Entry model\"}, {\"level\": 2, \"text\": \"Reversal model\"}, {\"level\": 2, \"text\": \"What does not exist yet\"}, {\"level\": 2, \"text\": \"API adapter\"}, {\"level\": 2, \"text\": \"Verification\"}], \"heading_count\": 6}], \"source_count\": 3, \"heading_count\": 17, \"agent_instructions\": [\"AGENTS.m… (+1697 chars)"
+        }
+      },
+      {
+        "n": 8,
+        "at": "2026-12-14T17:59:15+09:00",
+        "kind": "tool_call",
+        "summary": "history_read({\"limit\": 5})",
+        "tool": "history_read",
+        "detail": {
+          "args": {
+            "limit": 5
+          }
+        }
+      },
+      {
+        "n": 9,
+        "at": "2026-12-14T17:59:15+09:00",
+        "kind": "tool_result",
+        "summary": "{\"previous_runs\": [{\"event_id\": \"evt-2026-12-14-002\", \"run_id\": \"run-20261214-175914-002\", \"started_at\": \"2026-12-14T17:59:14+09:00\", \"status\": \"silent\", \"summary\": \"요청한 기능(cancel_transfer)이 이미 저장소에 구현되어 있습니다: `src/pulse_ledger/service.py:52`. 새 작업을 만들지 않고 기존 구현 위치만 답합니다.\", \"updated_at\": \"2026-12-14T17:59:14+09:00\"}, {\"event_id\": \"evt-2026-12-14-001\", \"run_id\": \"run-20261214-175912-001\", \"started_at\": \"2026-12-14T17:59:12+09:00\", \"status\": \"executed\", \"summary\": \"검증 PASS 스펙을 저장소 specs/ 에 적용하고 Agent Hub 보드에 카드를 만들었습니다. PR 은 dry-run 초안만 생성했습니다.\", \"updated_at\": \"2026-12-14T17:59:13+09:00\"}], \"app… (+65 chars)",
+        "tool": "history_read",
+        "detail": {
+          "content": "{\"previous_runs\": [{\"event_id\": \"evt-2026-12-14-002\", \"run_id\": \"run-20261214-175914-002\", \"started_at\": \"2026-12-14T17:59:14+09:00\", \"status\": \"silent\", \"summary\": \"요청한 기능(cancel_transfer)이 이미 저장소에 구현되어 있습니다: `src/pulse_ledger/service.py:52`. 새 작업을 만들지 않고 기존 구현 위치만 답합니다.\", \"updated_at\": \"2026-12-14T17:59:14+09:00\"}, {\"event_id\": \"evt-2026-12-14-001\", \"run_id\": \"run-20261214-175912-001\", \"started_at\": \"2026-12-14T17:59:12+09:00\", \"status\": \"executed\", \"summary\": \"검증 PASS 스펙을 저장소 specs/ 에 적용하고 Agent Hub 보드에 카드를 만들었습니다. PR 은 dry-run 초안만 생성했습니다.\", \"updated_at\": \"2026-12-14T17:59:13+09:00\"}], \"applied_specs\": [\"2026-12-14-partial-refund.md\"], \"revisions\": null}"
+        }
+      },
+      {
+        "n": 10,
+        "at": "2026-12-14T17:59:15+09:00",
+        "kind": "tool_call",
+        "summary": "repo_read({\"path\": \"specs/2026-12-14-partial-refund.md\", \"end_line\": 60})",
+        "tool": "repo_read",
+        "detail": {
+          "args": {
+            "path": "specs/2026-12-14-partial-refund.md",
+            "end_line": 60
+          }
+        }
+      },
+      {
+        "n": 11,
+        "at": "2026-12-14T17:59:15+09:00",
+        "kind": "tool_result",
+        "summary": "{\"path\": \"specs/2026-12-14-partial-refund.md\", \"total_lines\": 124, \"start\": 1, \"lines\": [\"   1: # Task Specification: partial refund for pulse-ledger\", \"   2: \", \"   3: > nightshift · specforge 검증 루프 · target: pulse-ledger · generated: 2026-12-14\", \"   4: >\", \"   5: > 이 문서는 저장소 원문과 specforge 스캔 결과에 근거합니다. 각 주장은 `path:line` 근거 또는\", \"   6: > 가정 항목 중 하나로만 표기합니다.\", \"   7: \", \"   8: ## 1. 목표 (Objective)\", \"   9: \", \"  10: 운영자가 한 건의 송금 중 일부 금액만 되돌릴 수 있게 한다. 작업 후 `service.refund(entries, transfer_id, amount_cents)` 는 원 송금의 반대 방향 엔트리 `<id>-refund-out` / `<id>-refund-in` 을 금액만큼 append 하고, 원 엔트리는 그대로 둔다… (+2286 chars)",
+        "tool": "repo_read",
+        "detail": {
+          "content": "{\"path\": \"specs/2026-12-14-partial-refund.md\", \"total_lines\": 124, \"start\": 1, \"lines\": [\"   1: # Task Specification: partial refund for pulse-ledger\", \"   2: \", \"   3: > nightshift · specforge 검증 루프 · target: pulse-ledger · generated: 2026-12-14\", \"   4: >\", \"   5: > 이 문서는 저장소 원문과 specforge 스캔 결과에 근거합니다. 각 주장은 `path:line` 근거 또는\", \"   6: > 가정 항목 중 하나로만 표기합니다.\", \"   7: \", \"   8: ## 1. 목표 (Objective)\", \"   9: \", \"  10: 운영자가 한 건의 송금 중 일부 금액만 되돌릴 수 있게 한다. 작업 후 `service.refund(entries, transfer_id, amount_cents)` 는 원 송금의 반대 방향 엔트리 `<id>-refund-out` / `<id>-refund-in` 을 금액만큼 append 하고, 원 엔트리는 그대로 둔다. `amount_cents` 를 생략하면 전액 환불이며 기존 `cancel_transfer` 와 같은 잔액 결과를 낸다.\", \"  11: \", \"  12: \", \"  13: **정렬된 목표:** 제품 요구를 바로 실행 가능한 스펙으로 바꿔 개발 병목을 줄인다 — 이 작업은 그 목표에 직접 기여합니다.\", \"  14: \", \"  15: 요청 원문: \\\"부분 환불 기능이 필요합니다. 송금 전체가 아니라 일부 금액만 되돌릴 수 있어야 하고, 원 거래 기록은 그대로 남아야 합니다.\\\" — 표에 적힌 파일 밖은 수정하지 않는다.\", \"  16: \", \"  17: **Non-goals**\", \"  18: \", \"  19: - v2 API 라우터 분리\", \"  20: - 통화 변환\", \"  21: - DB 영속화 변경\", \"  22: \", \"  23: ## 2. 근거 (Evidence Ledger)\", \"  24: \", \"  25: | # | 주장 | 근거 | 신뢰도 |\", \"  26: |---|---|---|---|\", \"  27: | E1 | 송금은 반대 부호 엔트리 두 개를 append 한다 | `src/pulse_ledger/service.py:20` | high |\", \"  28: | E2 | 취소는 cancel_transfer 가 반대 엔트리를 append 한다 | `src/pulse_ledger/service.py:52` | high |\", \"  29: | E3 | 잔액은 엔트리 합계로 계산한다 | `src/pulse_ledger/service.py:78` | high |\", \"  30: | E4 | 부분 반전(partial reversal)은 아직 구현이 없다 | `docs/architecture.md:30` | high |\", \"  31: | E5 | 테스트는 pytest 로 실행한다 | `tests/test_service.py` | high |\", \"  32: \", \"  33: ## 3. 가정과 미확인 (Assumptions)\", \"  34: \", \"  35: | ID | 가정 | 안전한 이유 | 반증 방법 |\", \"  36: |---|---|---|---|\", \"  37: | A1 | 부분 환불도 원 엔트리를 남기고 반대 엔트리를 append 하는 방식이다. | `docs/architecture.md` 의 reversal 모델이 append-only 를 고정한다. | `docs/architecture.… (+1086 chars)"
+        }
+      },
+      {
+        "n": 12,
+        "at": "2026-12-14T17:59:15+09:00",
+        "kind": "tool_call",
+        "summary": "repo_read({\"path\": \"src/pulse_ledger/api.py\"})",
+        "tool": "repo_read",
+        "detail": {
+          "args": {
+            "path": "src/pulse_ledger/api.py"
+          }
+        }
+      },
+      {
+        "n": 13,
+        "at": "2026-12-14T17:59:15+09:00",
+        "kind": "tool_result",
+        "summary": "{\"path\": \"src/pulse_ledger/api.py\", \"total_lines\": 54, \"start\": 1, \"lines\": [\"   1: \\\"\\\"\\\"Thin HTTP adapter: a request dict in, an (status, body) tuple out.\", \"   2: \", \"   3: No web framework is imported here so the ledger stays testable without one. The\", \"   4: deployment wraps these functions with its own router.\", \"   5: \\\"\\\"\\\"\", \"   6: \", \"   7: from __future__ import annotations\", \"   8: \", \"   9: from . import service\", \"  10: from .models import Entry\", \"  11: \", \"  12: \", \"  13: def post_transfer(entries: list[Entry], payload: dict) -> tuple[int, dict]:\", \"  14:     try:\", \"  15:    … (+1853 chars)",
+        "tool": "repo_read",
+        "detail": {
+          "content": "{\"path\": \"src/pulse_ledger/api.py\", \"total_lines\": 54, \"start\": 1, \"lines\": [\"   1: \\\"\\\"\\\"Thin HTTP adapter: a request dict in, an (status, body) tuple out.\", \"   2: \", \"   3: No web framework is imported here so the ledger stays testable without one. The\", \"   4: deployment wraps these functions with its own router.\", \"   5: \\\"\\\"\\\"\", \"   6: \", \"   7: from __future__ import annotations\", \"   8: \", \"   9: from . import service\", \"  10: from .models import Entry\", \"  11: \", \"  12: \", \"  13: def post_transfer(entries: list[Entry], payload: dict) -> tuple[int, dict]:\", \"  14:     try:\", \"  15:         result = service.transfer(\", \"  16:             entries,\", \"  17:             source=payload[\\\"source\\\"],\", \"  18:             destination=payload[\\\"destination\\\"],\", \"  19:             amount_cents=int(payload[\\\"amount_cents\\\"]),\", \"  20:             transfer_id=payload[\\\"transfer_id\\\"],\", \"  21:         )\", \"  22:     except KeyError as exc:\", \"  23:         return 400, {\\\"error\\\": f\\\"missing field: {exc.args[0]}\\\"}\", \"  24:     except ValueError as exc:\", \"  25:         return 400, {\\\"error\\\": str(exc)}\", \"  26:     return 201, {\", \"  27:         \\\"transfer_id\\\": payload[\\\"transfer_id\\\"],\", \"  28:         \\\"source\\\": payload[\\\"source\\\"],\", \"  29:         \\\"destination\\\": payload[\\\"destination\\\"],\", \"  30:         \\\"amount_cents\\\": int(payload[\\\"amount_cents\\\"]),\", \"  31:         \\\"currency\\\": \\\"KRW\\\",\", \"  32:         \\\"entry_count\\\": len(result),\", \"  33:     }\", \"  34: \", \"  35: \", \"  36: def post_transfer_cancel(entries: list[Entry], payload: dict) -> tuple[int, dict]:\", \"  37:     try:\", \"  38:         result = service.cancel_transfer(entries, payload[\\\"transfer_id\\\"])\", \"  39:     except KeyError as exc:\", \"  40:         return 400, {\\\"error\\\": f\\\"missing field: {exc.a… (+653 chars)"
+        }
+      },
+      {
+        "n": 14,
+        "at": "2026-12-14T17:59:15+09:00",
+        "kind": "tool_call",
+        "summary": "draft_spec({\"plan_json\": \"{\\\"title\\\": \\\"Task Specification: partial refund v2 (amount required, v2 router)\\\", \\\"request\\\": \\\"초안 확인했습니다. 두 가지 정정이 필요합니다. (1) 부분 환불은 금액 인자를 필수로 받아야 합니다. (2) API는 기존 api.py가 아니라 신규 v2 라우터로 분리해 주세요.\\\", \\… (+3715 chars))",
+        "tool": "draft_spec",
+        "detail": {
+          "args": {
+            "plan_json": "{\"title\": \"Task Specification: partial refund v2 (amount required, v2 router)\", \"request\": \"초안 확인했습니다. 두 가지 정정이 필요합니다. (1) 부분 환불은 금액 인자를 필수로 받아야 합니다. (2) API는 기존 api.py가 아니라 신규 v2 라우터로 분리해 주세요.\", \"revision_of\": \"specs/2026-12-14-partial-refund.md\", \"objective\": \"1차 스펙을 정정한다. (1) 부분 환불은 `amount_cents` 를 필수 인자로 받는다. (2) 새 엔드포인트는 기존 v1 `api.py` 를 건드리지 않고 `src/pulse_ledger/api_v2.py` 의 별도 라우터로 분리한다. 정정 후에도 `python -m pytest -q` 는 전부 통과해야 한다.\", \"non_goals\": [\"v1 응답 필드 변경\", \"부분 환불 철회\", \"통화 변환\"], \"in_scope\": [\"`src/pulse_ledger/service.py` 의 refund() 를 amount_cents 필수로 정정\", \"`src/pulse_ledger/api_v2.py` 에 `POST /v2/transfers/refund` 핸들러와 ROUTES 추가\", \"v2 핸들러 테스트 추가와 `docs/architecture.md` 갱신\"], \"out_of_scope\": [\"`src/pulse_ledger/api.py` 의 v1 라우트 변경\", \"인증·권한 계층\", \"저장소 형식 변경\"], \"evidence\": [{\"claim\": \"v1 라우트는 api.py 의 ROUTES 표 하나로 정의된다\", \"cite\": \"`src/pulse_ledger/api.py:50`\", \"confidence\": \"high\"}, {\"claim\": \"v1 transfer 응답 필드는 동결이다\", \"cite\": \"`AGENTS.md`\", \"confidence\": \"high\"}, {\"claim\": \"1차 스펙은 부분 환불을 도입했다\", \"cite\": \"`specs/2026-12-14-partial-refund.md`\", \"confidence\": \"high\"}, {\"claim\": \"v2 라우터 파일은 아직 존재하지 않는다\", \"cite\": \"`docs/architecture.md`\", \"confidence\": \"medium\"}], \"assumptions\": [{\"id\": \"A1\", \"text\": \"v2 핸들러는 기존 service.refund() 를 그대로 호출하고 응답만 새로 정의한다.\", \"why\": \"`api.py` 의 핸들러도 서비스 함수에 위임하는 얇은 어댑터다.\", \"falsify\": \"`src/pulse_ledger/api.py` 의 post_transfer_cancel 구현 확인\"}, {\"id\": \"A2\", \"text\": \"v1 클라이언트는 계속 v1 경로를 쓰므로 v2 분리는 비파괴적이다.\", \"why\": \"`AGENTS.md` 가 v1 필드 동결을 요구하고 v2 는 새 경로다.\", \"falsify\": \"`AGENTS.md` 의 Public API compatibility 절 확인\"}], \"open_questions\": [{\"text\": \"v2 응답에 refunded_amount_cents 를 포함할지\", \"recommendation\": \"포함한다. 부분 환불은 금액이 핵심 정보라서 v2 응답에 남긴다.\"}], \"target_files\": [{\"path\": \"src/pulse_ledger/service.py\", \"action\": \"MODIFY\", \"purpose\": \"refund 의 amount_cents 필수화\"}, {\"path\": \"src/pulse_ledger/api_v2.py\", \"action\": \"MODIFY\", \"purpose\": \"v2 refund 라우터\"}, {\"path\": \"[NEW] tests/test_api_v2.py\", \"action\": \"CREATE [NEW]\", \"purpose\": \"v2 핸들러 3케이스\"}, {\"path\": \"docs/architecture.md\", \"action\": \"MODIFY\", \"purpose\": \"v2 라우터 분리 기록\"}], \"steps\": [{\"title\": \"Make amount_cents required in refund()\", \"files\": [\"src/pulse_ledger/service.py\"], \"change\": \"`refund(entries, transfer_id, amount_cents: int)` 로 시그니처를 바꾸고 amount_cents <= 0 이면 ValueError 를 낸다.\", \"why\": \"정정 요구 (1)\", \"verify\": \"`python -m pytest -q tests/test_refund.py` 가 통과한다.\"}, {\"title\": \"Add the v2 refund router\", \"files\": [\"src/pulse_ledger/api_v2.py\"], \"change\": \"`src/pulse_ledger/api_v2.py` 에 `post_transfer_refund(entries, payload)` 를 추가해 200 과 `{transfer_id, refunded_amount_cents, entry_count}` 를 돌려주고, ROUTES 에 `(\\\"POST\\\", \\\"/v2/transfers/refund\\\")` 를 등록한다.\", \"why\": \"정정 요구 (2), E1, A1\", \"verify\": \"`python -m pytest -q tests/test_api_v2.py` 가 통과한다.\"}, {\"title\": \"Test the v2 router and update the architecture note\", \"files\": [\"[NEW] tests/test_api_v2.py\", \"docs/architecture.md\"], \"change\": \"v2 핸들러 3케이스(정상·미존재 송금 409·금액 누락 400)를 추가하고 docs 에 v2 분리 이유를 적는다.\", \"why\": \"완료 기준 고정\", \"verify\": \"`python -m pytest -q` 가 18개 테스트로 통과한다.\"}], \"done_criteria\": [\"`python -m pytest -q` 가 exit 0 이고 18개 테스트가 통과한다.\", \"`POST /v2/transfers/refund` 가 정상 요청에 200 과 refunded_amount_cents 를 돌려준다.\", \"미존재 송금 환불은 409, amount_cents 누락은 400 이다.\", \"v1 `src/pulse_ledger/api.py` 의 ROUTES 와 응답 필드는 바뀌지 않는다.\"], \"guardrails\": [\"v1 응답 필드 변경 금지\", \"`uv.lock` 수정 금지, 필요 시 도구로 재생성\"], \"verification_commands\": [\"python -m unittest discover -s tests -v\", \"python -m pytest -q\"], \"expected_result\": [\"`python -m pytest -q` 가 18개 테스트로 통과한다.\"], \"rollback\": \"적용 커밋을 revert 하고 v2 파일을 삭제한다. v1 경로는 변경되지 않아 영향이 없다.\"}",
+            "filename": "2026-12-14-partial-refund-v2.md"
+          }
+        }
+      },
+      {
+        "n": 15,
+        "at": "2026-12-14T17:59:15+09:00",
+        "kind": "tool_result",
+        "summary": "{\"spec_path\": \"specs/2026-12-14-partial-refund-v2.md\", \"bytes\": 6488, \"sha256\": \"13194d8cb368bd449624d01a99229e4bd6718671936c9f5fb4f7e577e919f5cc\", \"target_files\": [\"src/pulse_ledger/service.py\", \"src/pulse_ledger/api_v2.py\", \"[NEW] tests/test_api_v2.py\", \"docs/architecture.md\"]}",
+        "tool": "draft_spec",
+        "detail": {
+          "content": "{\"spec_path\": \"specs/2026-12-14-partial-refund-v2.md\", \"bytes\": 6488, \"sha256\": \"13194d8cb368bd449624d01a99229e4bd6718671936c9f5fb4f7e577e919f5cc\", \"target_files\": [\"src/pulse_ledger/service.py\", \"src/pulse_ledger/api_v2.py\", \"[NEW] tests/test_api_v2.py\", \"docs/architecture.md\"]}"
+        }
+      },
+      {
+        "n": 16,
+        "at": "2026-12-14T17:59:15+09:00",
+        "kind": "tool_call",
+        "summary": "verify_spec({\"spec_path\": \"specs/2026-12-14-partial-refund-v2.md\"})",
+        "tool": "verify_spec",
+        "detail": {
+          "args": {
+            "spec_path": "specs/2026-12-14-partial-refund-v2.md"
+          }
+        }
+      },
+      {
+        "n": 17,
+        "at": "2026-12-14T17:59:15+09:00",
+        "kind": "tool_result",
+        "summary": "{\"attempt\": 1, \"verdict\": \"FAIL\", \"score\": 88, \"error_count\": 1, \"warning_count\": 0, \"failures\": [\"[path-existence] 4 referenced path(s) do not exist and are not marked [NEW].\", \"  - L11: `src/pulse_ledger/api_v2.py` does not exist in target (mark new files with [NEW])\", \"  - L49: `src/pulse_ledger/api_v2.py` does not exist in target (mark new files with [NEW])\", \"  - L79: `src/pulse_ledger/api_v2.py` does not exist in target (mark new files with [NEW])\", \"  - L80: `src/pulse_ledger/api_v2.py` does not exist in target (mark new files with [NEW])\"], \"missing_paths\": [\"src/pulse_ledger/api_v2.py… (+111 chars)",
+        "tool": "verify_spec",
+        "detail": {
+          "content": "{\"attempt\": 1, \"verdict\": \"FAIL\", \"score\": 88, \"error_count\": 1, \"warning_count\": 0, \"failures\": [\"[path-existence] 4 referenced path(s) do not exist and are not marked [NEW].\", \"  - L11: `src/pulse_ledger/api_v2.py` does not exist in target (mark new files with [NEW])\", \"  - L49: `src/pulse_ledger/api_v2.py` does not exist in target (mark new files with [NEW])\", \"  - L79: `src/pulse_ledger/api_v2.py` does not exist in target (mark new files with [NEW])\", \"  - L80: `src/pulse_ledger/api_v2.py` does not exist in target (mark new files with [NEW])\"], \"missing_paths\": [\"src/pulse_ledger/api_v2.py\", \"src/pulse_ledger/api_v2.py\", \"src/pulse_ledger/api_v2.py\", \"src/pulse_ledger/api_v2.py\"], \"budget_left\": 2}"
+        }
+      },
+      {
+        "n": 18,
+        "at": "2026-12-14T17:59:15+09:00",
+        "kind": "tool_call",
+        "summary": "repo_grep({\"pattern\": \"api_v2|v2\", \"glob\": \"**/*.py\"})",
+        "tool": "repo_grep",
+        "detail": {
+          "args": {
+            "pattern": "api_v2|v2",
+            "glob": "**/*.py"
+          }
+        }
+      },
+      {
+        "n": 19,
+        "at": "2026-12-14T17:59:15+09:00",
+        "kind": "tool_result",
+        "summary": "{\"pattern\": \"api_v2|v2\", \"count\": 0, \"hits\": []}",
+        "tool": "repo_grep",
+        "detail": {
+          "content": "{\"pattern\": \"api_v2|v2\", \"count\": 0, \"hits\": []}"
+        }
+      },
+      {
+        "n": 20,
+        "at": "2026-12-14T17:59:15+09:00",
+        "kind": "tool_call",
+        "summary": "draft_spec({\"plan_json\": \"{\\\"title\\\": \\\"Task Specification: partial refund v2 (amount required, v2 router)\\\", \\\"request\\\": \\\"초안 확인했습니다. 두 가지 정정이 필요합니다. (1) 부분 환불은 금액 인자를 필수로 받아야 합니다. (2) API는 기존 api.py가 아니라 신규 v2 라우터로 분리해 주세요.\\\", \\… (+3745 chars))",
+        "tool": "draft_spec",
+        "detail": {
+          "args": {
+            "plan_json": "{\"title\": \"Task Specification: partial refund v2 (amount required, v2 router)\", \"request\": \"초안 확인했습니다. 두 가지 정정이 필요합니다. (1) 부분 환불은 금액 인자를 필수로 받아야 합니다. (2) API는 기존 api.py가 아니라 신규 v2 라우터로 분리해 주세요.\", \"revision_of\": \"specs/2026-12-14-partial-refund.md\", \"objective\": \"1차 스펙을 정정한다. (1) 부분 환불은 `amount_cents` 를 필수 인자로 받는다. (2) 새 엔드포인트는 기존 v1 `api.py` 를 건드리지 않고 `[NEW] src/pulse_ledger/api_v2.py` 의 별도 라우터로 분리한다. 정정 후에도 `python -m pytest -q` 는 전부 통과해야 한다.\", \"non_goals\": [\"v1 응답 필드 변경\", \"부분 환불 철회\", \"통화 변환\"], \"in_scope\": [\"`src/pulse_ledger/service.py` 의 refund() 를 amount_cents 필수로 정정\", \"`[NEW] src/pulse_ledger/api_v2.py` 에 `POST /v2/transfers/refund` 핸들러와 ROUTES 추가\", \"v2 핸들러 테스트 추가와 `docs/architecture.md` 갱신\"], \"out_of_scope\": [\"`src/pulse_ledger/api.py` 의 v1 라우트 변경\", \"인증·권한 계층\", \"저장소 형식 변경\"], \"evidence\": [{\"claim\": \"v1 라우트는 api.py 의 ROUTES 표 하나로 정의된다\", \"cite\": \"`src/pulse_ledger/api.py:50`\", \"confidence\": \"high\"}, {\"claim\": \"v1 transfer 응답 필드는 동결이다\", \"cite\": \"`AGENTS.md`\", \"confidence\": \"high\"}, {\"claim\": \"1차 스펙은 부분 환불을 도입했다\", \"cite\": \"`specs/2026-12-14-partial-refund.md`\", \"confidence\": \"high\"}, {\"claim\": \"v2 라우터 파일은 아직 존재하지 않는다\", \"cite\": \"`docs/architecture.md`\", \"confidence\": \"medium\"}], \"assumptions\": [{\"id\": \"A1\", \"text\": \"v2 핸들러는 기존 service.refund() 를 그대로 호출하고 응답만 새로 정의한다.\", \"why\": \"`api.py` 의 핸들러도 서비스 함수에 위임하는 얇은 어댑터다.\", \"falsify\": \"`src/pulse_ledger/api.py` 의 post_transfer_cancel 구현 확인\"}, {\"id\": \"A2\", \"text\": \"v1 클라이언트는 계속 v1 경로를 쓰므로 v2 분리는 비파괴적이다.\", \"why\": \"`AGENTS.md` 가 v1 필드 동결을 요구하고 v2 는 새 경로다.\", \"falsify\": \"`AGENTS.md` 의 Public API compatibility 절 확인\"}], \"open_questions\": [{\"text\": \"v2 응답에 refunded_amount_cents 를 포함할지\", \"recommendation\": \"포함한다. 부분 환불은 금액이 핵심 정보라서 v2 응답에 남긴다.\"}], \"target_files\": [{\"path\": \"src/pulse_ledger/service.py\", \"action\": \"MODIFY\", \"purpose\": \"refund 의 amount_cents 필수화\"}, {\"path\": \"src/pulse_ledger/api_v2.py\", \"action\": \"CREATE [NEW]\", \"purpose\": \"v2 refund 라우터\"}, {\"path\": \"[NEW] tests/test_api_v2.py\", \"action\": \"CREATE [NEW]\", \"purpose\": \"v2 핸들러 3케이스\"}, {\"path\": \"docs/architecture.md\", \"action\": \"MODIFY\", \"purpose\": \"v2 라우터 분리 기록\"}], \"steps\": [{\"title\": \"Make amount_cents required in refund()\", \"files\": [\"src/pulse_ledger/service.py\"], \"change\": \"`refund(entries, transfer_id, amount_cents: int)` 로 시그니처를 바꾸고 amount_cents <= 0 이면 ValueError 를 낸다.\", \"why\": \"정정 요구 (1)\", \"verify\": \"`python -m pytest -q tests/test_refund.py` 가 통과한다.\"}, {\"title\": \"Add the v2 refund router\", \"files\": [\"[NEW] src/pulse_ledger/api_v2.py\"], \"change\": \"`[NEW] src/pulse_ledger/api_v2.py` 에 `post_transfer_refund(entries, payload)` 를 추가해 200 과 `{transfer_id, refunded_amount_cents, entry_count}` 를 돌려주고, ROUTES 에 `(\\\"POST\\\", \\\"/v2/transfers/refund\\\")` 를 등록한다.\", \"why\": \"정정 요구 (2), E1, A1\", \"verify\": \"`python -m pytest -q tests/test_api_v2.py` 가 통과한다.\"}, {\"title\": \"Test the v2 router and update the architecture note\", \"files\": [\"[NEW] tests/test_api_v2.py\", \"docs/architecture.md\"], \"change\": \"v2 핸들러 3케이스(정상·미존재 송금 409·금액 누락 400)를 추가하고 docs 에 v2 분리 이유를 적는다.\", \"why\": \"완료 기준 고정\", \"verify\": \"`python -m pytest -q` 가 18개 테스트로 통과한다.\"}], \"done_criteria\": [\"`python -m pytest -q` 가 exit 0 이고 18개 테스트가 통과한다.\", \"`POST /v2/transfers/refund` 가 정상 요청에 200 과 refunded_amount_cents 를 돌려준다.\", \"미존재 송금 환불은 409, amount_cents 누락은 400 이다.\", \"v1 `src/pulse_ledger/api.py` 의 ROUTES 와 응답 필드는 바뀌지 않는다.\"], \"guardrails\": [\"v1 응답 필드 변경 금지\", \"`uv.lock` 수정 금지, 필요 시 도구로 재생성\"], \"verification_commands\": [\"python -m unittest discover -s tests -v\", \"python -m pytest -q\"], \"expected_result\": [\"`python -m pytest -q` 가 18개 테스트로 통과한다.\"], \"rollback\": \"적용 커밋을 revert 하고 v2 파일을 삭제한다. v1 경로는 변경되지 않아 영향이 없다.\"}",
+            "filename": "2026-12-14-partial-refund-v2.md"
+          }
+        }
+      },
+      {
+        "n": 21,
+        "at": "2026-12-14T17:59:15+09:00",
+        "kind": "tool_result",
+        "summary": "{\"spec_path\": \"specs/2026-12-14-partial-refund-v2.md\", \"bytes\": 6560, \"sha256\": \"164cbcbb3b58b53156899765f0b6927c78bce2919185abeceade097b375de22d\", \"target_files\": [\"src/pulse_ledger/service.py\", \"src/pulse_ledger/api_v2.py\", \"[NEW] tests/test_api_v2.py\", \"docs/architecture.md\"]}",
+        "tool": "draft_spec",
+        "detail": {
+          "content": "{\"spec_path\": \"specs/2026-12-14-partial-refund-v2.md\", \"bytes\": 6560, \"sha256\": \"164cbcbb3b58b53156899765f0b6927c78bce2919185abeceade097b375de22d\", \"target_files\": [\"src/pulse_ledger/service.py\", \"src/pulse_ledger/api_v2.py\", \"[NEW] tests/test_api_v2.py\", \"docs/architecture.md\"]}"
+        }
+      },
+      {
+        "n": 22,
+        "at": "2026-12-14T17:59:15+09:00",
+        "kind": "tool_call",
+        "summary": "verify_spec({\"spec_path\": \"specs/2026-12-14-partial-refund-v2.md\"})",
+        "tool": "verify_spec",
+        "detail": {
+          "args": {
+            "spec_path": "specs/2026-12-14-partial-refund-v2.md"
+          }
+        }
+      },
+      {
+        "n": 23,
+        "at": "2026-12-14T17:59:15+09:00",
+        "kind": "tool_result",
+        "summary": "{\"attempt\": 2, \"verdict\": \"PASS\", \"score\": 100, \"error_count\": 0, \"warning_count\": 0, \"failures\": [], \"missing_paths\": [], \"budget_left\": 1}",
+        "tool": "verify_spec",
+        "detail": {
+          "content": "{\"attempt\": 2, \"verdict\": \"PASS\", \"score\": 100, \"error_count\": 0, \"warning_count\": 0, \"failures\": [], \"missing_paths\": [], \"budget_left\": 1}"
+        }
+      },
+      {
+        "n": 24,
+        "at": "2026-12-14T17:59:15+09:00",
+        "kind": "tool_call",
+        "summary": "apply_spec({\"spec_path\": \"specs/2026-12-14-partial-refund-v2.md\"})",
+        "tool": "apply_spec",
+        "detail": {
+          "args": {
+            "spec_path": "specs/2026-12-14-partial-refund-v2.md"
+          }
+        }
+      },
+      {
+        "n": 25,
+        "at": "2026-12-14T17:59:15+09:00",
+        "kind": "tool_call",
+        "summary": "publish_card({\"lane\": \"\", \"title\": \"\", \"note\": \"정정 반영 스펙 v2 입니다. 검증기 1차 FAIL(경로 없음) 후 수정해 PASS 100/100 을 받았습니다.\"})",
+        "tool": "publish_card",
+        "detail": {
+          "args": {
+            "lane": "",
+            "title": "",
+            "note": "정정 반영 스펙 v2 입니다. 검증기 1차 FAIL(경로 없음) 후 수정해 PASS 100/100 을 받았습니다."
+          }
+        }
+      },
+      {
+        "n": 26,
+        "at": "2026-12-14T17:59:15+09:00",
+        "kind": "tool_call",
+        "summary": "prepare_pull_request({\"title\": \"[nightshift] 초안 확인했습니다. 두 가지 정정이 필요합니다. (1) 부분 환불은 금액 인자를 필수로 받아야 합니다. (2\", \"body\": \"정정 반영 스펙 v2 입니다. 검증기 1차 FAIL(경로 없음) 후 수정해 PASS 100/100 을 받았습니다.\"})",
+        "tool": "prepare_pull_request",
+        "detail": {
+          "args": {
+            "title": "[nightshift] 초안 확인했습니다. 두 가지 정정이 필요합니다. (1) 부분 환불은 금액 인자를 필수로 받아야 합니다. (2",
+            "body": "정정 반영 스펙 v2 입니다. 검증기 1차 FAIL(경로 없음) 후 수정해 PASS 100/100 을 받았습니다."
+          }
+        }
+      },
+      {
+        "n": 27,
+        "at": "2026-12-14T17:59:15+09:00",
+        "kind": "interrupt",
+        "summary": "사람 승인 대기: apply_spec, publish_card, prepare_pull_request",
+        "tool": "",
+        "detail": {
+          "actions": [
+            {
+              "name": "apply_spec",
+              "args": {
+                "spec_path": "specs/2026-12-14-partial-refund-v2.md"
+              },
+              "description": "Tool execution requires approval\n\nTool: apply_spec\nArgs: {'spec_path': 'specs/2026-12-14-partial-refund-v2.md'}"
+            },
+            {
+              "name": "publish_card",
+              "args": {
+                "lane": "",
+                "title": "",
+                "note": "정정 반영 스펙 v2 입니다. 검증기 1차 FAIL(경로 없음) 후 수정해 PASS 100/100 을 받았습니다."
+              },
+              "description": "Tool execution requires approval\n\nTool: publish_card\nArgs: {'lane': '', 'title': '', 'note': '정정 반영 스펙 v2 입니다. 검증기 1차 FAIL(경로 없음) 후 수정해 PASS 100/100 을 받았습니다.'}"
+            },
+            {
+              "name": "prepare_pull_request",
+              "args": {
+                "title": "[nightshift] 초안 확인했습니다. 두 가지 정정이 필요합니다. (1) 부분 환불은 금액 인자를 필수로 받아야 합니다. (2",
+                "body": "정정 반영 스펙 v2 입니다. 검증기 1차 FAIL(경로 없음) 후 수정해 PASS 100/100 을 받았습니다."
+              },
+              "description": "Tool execution requires approval\n\nTool: prepare_pull_request\nArgs: {'title': '[nightshift] 초안 확인했습니다. 두 가지 정정이 필요합니다. (1) 부분 환불은 금액 인자를 필수로 받아야 합니다. (2', 'body': '정정 반영 스펙 v2 입니다. 검증기 1차 FAIL(경로 없음) 후 수정해 PASS 100/100 을 받았습니다.'}"
+            }
+          ]
+        }
+      },
+      {
+        "n": 28,
+        "at": "2026-12-14T17:59:16+09:00",
+        "kind": "decision",
+        "summary": "사람 결정: approve — 정정 반영 승인. v2 라우터로 분리하고 v1 은 건드리지 마세요.",
+        "tool": "",
+        "detail": {}
+      },
+      {
+        "n": 29,
+        "at": "2026-12-14T17:59:16+09:00",
+        "kind": "phase",
+        "summary": "LangGraph 실행 0.18s",
+        "tool": "",
+        "detail": {}
+      },
+      {
+        "n": 30,
+        "at": "2026-12-14T17:59:16+09:00",
+        "kind": "tool_result",
+        "summary": "{\"applied\": \"specs/2026-12-14-partial-refund-v2.md\", \"sha256\": \"164cbcbb3b58b53156899765f0b6927c78bce2919185abeceade097b375de22d\", \"created\": true}",
+        "tool": "apply_spec",
+        "detail": {
+          "content": "{\"applied\": \"specs/2026-12-14-partial-refund-v2.md\", \"sha256\": \"164cbcbb3b58b53156899765f0b6927c78bce2919185abeceade097b375de22d\", \"created\": true}"
+        }
+      },
+      {
+        "n": 31,
+        "at": "2026-12-14T17:59:16+09:00",
+        "kind": "tool_result",
+        "summary": "{\"card_id\": \"NS-002\", \"lane\": \"planned\", \"workorder\": \"board/cards/NS-002.md\"}",
+        "tool": "publish_card",
+        "detail": {
+          "content": "{\"card_id\": \"NS-002\", \"lane\": \"planned\", \"workorder\": \"board/cards/NS-002.md\"}"
+        }
+      },
+      {
+        "n": 32,
+        "at": "2026-12-14T17:59:16+09:00",
+        "kind": "tool_result",
+        "summary": "{\"pr_draft\": \"<project>/outbox/pr-run-20261214-175915-003.json\", \"dry_run\": true, \"files\": [\"specs/2026-12-14-partial-refund-v2.md\"]}",
+        "tool": "prepare_pull_request",
+        "detail": {
+          "content": "{\"pr_draft\": \"<project>/outbox/pr-run-20261214-175915-003.json\", \"dry_run\": true, \"files\": [\"specs/2026-12-14-partial-refund-v2.md\"]}"
+        }
+      },
+      {
+        "n": 33,
+        "at": "2026-12-14T17:59:16+09:00",
+        "kind": "tool_call",
+        "summary": "finish({\"outcome\": \"executed\", \"summary\": \"정정 사항(부분 환불 금액 필수, v2 라우터 분리)을 반영한 스펙 v2 를 적용했습니다. 1차 검증 실패를 검증기 근거로 고쳐 PASS 받았습니다.\", \"next_action\": \"코딩 에이전트가 v2 스펙으로 구현합니다.\"})",
+        "tool": "finish",
+        "detail": {
+          "args": {
+            "outcome": "executed",
+            "summary": "정정 사항(부분 환불 금액 필수, v2 라우터 분리)을 반영한 스펙 v2 를 적용했습니다. 1차 검증 실패를 검증기 근거로 고쳐 PASS 받았습니다.",
+            "next_action": "코딩 에이전트가 v2 스펙으로 구현합니다."
+          }
+        }
+      },
+      {
+        "n": 34,
+        "at": "2026-12-14T17:59:16+09:00",
+        "kind": "tool_result",
+        "summary": "{\"ok\": true, \"outcome\": \"executed\"}",
+        "tool": "finish",
+        "detail": {
+          "content": "{\"ok\": true, \"outcome\": \"executed\"}"
+        }
+      },
+      {
+        "n": 35,
+        "at": "2026-12-14T17:59:16+09:00",
+        "kind": "model_message",
+        "summary": "실행을 마쳤습니다. 결과는 trace 와 보드에서 확인하세요.",
+        "tool": "",
+        "detail": {}
+      }
+    ]
+  },
+  "event": {
+    "id": "evt-2026-12-14-003",
+    "type": "issue_comment",
+    "repo": "pulse-ledger",
+    "received_at": "2026-12-14T11:12:00+09:00",
+    "request": "초안 확인했습니다. 두 가지 정정이 필요합니다. (1) 부분 환불은 금액 인자를 필수로 받아야 합니다. (2) API는 기존 api.py가 아니라 신규 v2 라우터로 분리해 주세요.",
+    "actor": "jihye.park",
+    "source": "github:webhook",
+    "payload": {
+      "issue_number": 184,
+      "comment_id": 55123,
+      "on_spec": "specs/2026-12-14-partial-refund.md"
+    },
+    "fingerprint": "8ee334c9572c6496"
+  },
+  "settings": {
+    "project_root": "<project>",
+    "repo_path": "<repo>/work/pulse-ledger",
+    "events": "<project>/data/events/demo.jsonl",
+    "profile": "<project>/data/profile/default.json",
+    "specforge_scripts": "<specforge>/skills/specforge/scripts",
+    "model": "scripted",
+    "max_verify_attempts": 3
+  },
+  "plan": {
+    "title": "Task Specification: partial refund v2 (amount required, v2 router)",
+    "request": "초안 확인했습니다. 두 가지 정정이 필요합니다. (1) 부분 환불은 금액 인자를 필수로 받아야 합니다. (2) API는 기존 api.py가 아니라 신규 v2 라우터로 분리해 주세요.",
+    "revision_of": "specs/2026-12-14-partial-refund.md",
+    "objective": "1차 스펙을 정정한다. (1) 부분 환불은 `amount_cents` 를 필수 인자로 받는다. (2) 새 엔드포인트는 기존 v1 `api.py` 를 건드리지 않고 `[NEW] src/pulse_ledger/api_v2.py` 의 별도 라우터로 분리한다. 정정 후에도 `python -m pytest -q` 는 전부 통과해야 한다.",
+    "non_goals": [
+      "v1 응답 필드 변경",
+      "부분 환불 철회",
+      "통화 변환"
+    ],
+    "in_scope": [
+      "`src/pulse_ledger/service.py` 의 refund() 를 amount_cents 필수로 정정",
+      "`[NEW] src/pulse_ledger/api_v2.py` 에 `POST /v2/transfers/refund` 핸들러와 ROUTES 추가",
+      "v2 핸들러 테스트 추가와 `docs/architecture.md` 갱신"
+    ],
+    "out_of_scope": [
+      "`src/pulse_ledger/api.py` 의 v1 라우트 변경",
+      "인증·권한 계층",
+      "저장소 형식 변경"
+    ],
+    "evidence": [
+      {
+        "claim": "v1 라우트는 api.py 의 ROUTES 표 하나로 정의된다",
+        "cite": "`src/pulse_ledger/api.py:50`",
+        "confidence": "high"
+      },
+      {
+        "claim": "v1 transfer 응답 필드는 동결이다",
+        "cite": "`AGENTS.md`",
+        "confidence": "high"
+      },
+      {
+        "claim": "1차 스펙은 부분 환불을 도입했다",
+        "cite": "`specs/2026-12-14-partial-refund.md`",
+        "confidence": "high"
+      },
+      {
+        "claim": "v2 라우터 파일은 아직 존재하지 않는다",
+        "cite": "`docs/architecture.md`",
+        "confidence": "medium"
+      }
+    ],
+    "assumptions": [
+      {
+        "id": "A1",
+        "text": "v2 핸들러는 기존 service.refund() 를 그대로 호출하고 응답만 새로 정의한다.",
+        "why": "`api.py` 의 핸들러도 서비스 함수에 위임하는 얇은 어댑터다.",
+        "falsify": "`src/pulse_ledger/api.py` 의 post_transfer_cancel 구현 확인"
+      },
+      {
+        "id": "A2",
+        "text": "v1 클라이언트는 계속 v1 경로를 쓰므로 v2 분리는 비파괴적이다.",
+        "why": "`AGENTS.md` 가 v1 필드 동결을 요구하고 v2 는 새 경로다.",
+        "falsify": "`AGENTS.md` 의 Public API compatibility 절 확인"
+      }
+    ],
+    "open_questions": [
+      {
+        "text": "v2 응답에 refunded_amount_cents 를 포함할지",
+        "recommendation": "포함한다. 부분 환불은 금액이 핵심 정보라서 v2 응답에 남긴다."
+      }
+    ],
+    "target_files": [
+      {
+        "path": "src/pulse_ledger/service.py",
+        "action": "MODIFY",
+        "purpose": "refund 의 amount_cents 필수화"
+      },
+      {
+        "path": "src/pulse_ledger/api_v2.py",
+        "action": "CREATE [NEW]",
+        "purpose": "v2 refund 라우터"
+      },
+      {
+        "path": "[NEW] tests/test_api_v2.py",
+        "action": "CREATE [NEW]",
+        "purpose": "v2 핸들러 3케이스"
+      },
+      {
+        "path": "docs/architecture.md",
+        "action": "MODIFY",
+        "purpose": "v2 라우터 분리 기록"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Make amount_cents required in refund()",
+        "files": [
+          "src/pulse_ledger/service.py"
+        ],
+        "change": "`refund(entries, transfer_id, amount_cents: int)` 로 시그니처를 바꾸고 amount_cents <= 0 이면 ValueError 를 낸다.",
+        "why": "정정 요구 (1)",
+        "verify": "`python -m pytest -q tests/test_refund.py` 가 통과한다."
+      },
+      {
+        "title": "Add the v2 refund router",
+        "files": [
+          "[NEW] src/pulse_ledger/api_v2.py"
+        ],
+        "change": "`[NEW] src/pulse_ledger/api_v2.py` 에 `post_transfer_refund(entries, payload)` 를 추가해 200 과 `{transfer_id, refunded_amount_cents, entry_count}` 를 돌려주고, ROUTES 에 `(\"POST\", \"/v2/transfers/refund\")` 를 등록한다.",
+        "why": "정정 요구 (2), E1, A1",
+        "verify": "`python -m pytest -q tests/test_api_v2.py` 가 통과한다."
+      },
+      {
+        "title": "Test the v2 router and update the architecture note",
+        "files": [
+          "[NEW] tests/test_api_v2.py",
+          "docs/architecture.md"
+        ],
+        "change": "v2 핸들러 3케이스(정상·미존재 송금 409·금액 누락 400)를 추가하고 docs 에 v2 분리 이유를 적는다.",
+        "why": "완료 기준 고정",
+        "verify": "`python -m pytest -q` 가 18개 테스트로 통과한다."
+      }
+    ],
+    "done_criteria": [
+      "`python -m pytest -q` 가 exit 0 이고 18개 테스트가 통과한다.",
+      "`POST /v2/transfers/refund` 가 정상 요청에 200 과 refunded_amount_cents 를 돌려준다.",
+      "미존재 송금 환불은 409, amount_cents 누락은 400 이다.",
+      "v1 `src/pulse_ledger/api.py` 의 ROUTES 와 응답 필드는 바뀌지 않는다."
+    ],
+    "guardrails": [
+      "v1 응답 필드 변경 금지",
+      "`uv.lock` 수정 금지, 필요 시 도구로 재생성"
+    ],
+    "verification_commands": [
+      "python -m unittest discover -s tests -v",
+      "python -m pytest -q"
+    ],
+    "expected_result": [
+      "`python -m pytest -q` 가 18개 테스트로 통과한다."
+    ],
+    "rollback": "적용 커밋을 revert 하고 v2 파일을 삭제한다. v1 경로는 변경되지 않아 영향이 없다.",
+    "intent_key": "partial_refund"
+  },
+  "verify_attempts": 2,
+  "findings": [
+    "[path-existence] 4 referenced path(s) do not exist and are not marked [NEW].",
+    "  - L11: `src/pulse_ledger/api_v2.py` does not exist in target (mark new files with [NEW])",
+    "  - L49: `src/pulse_ledger/api_v2.py` does not exist in target (mark new files with [NEW])",
+    "  - L79: `src/pulse_ledger/api_v2.py` does not exist in target (mark new files with [NEW])",
+    "  - L80: `src/pulse_ledger/api_v2.py` does not exist in target (mark new files with [NEW])"
+  ]
+}

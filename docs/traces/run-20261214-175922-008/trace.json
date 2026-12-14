@@ -1,0 +1,104 @@
+{
+  "schema": "nightshift.trace/1",
+  "generated_at": "2026-12-14T17:59:22+09:00",
+  "record": {
+    "run_id": "run-20261214-175922-008",
+    "event_id": "evt-2026-12-14-008",
+    "status": "held",
+    "started_at": "2026-12-14T17:59:22+09:00",
+    "updated_at": "2026-12-14T17:59:22+09:00",
+    "thread_id": "thread-run-20261214-175922-008",
+    "model_mode": "scripted",
+    "triage": {
+      "action": "hold",
+      "code": "quiet_hours",
+      "reason": "도착 시각이 사용자의 조용한 시간(22:00–08:00) 안입니다. 알림을 만들지 않고 다음 근무 시간 대기열로 넘깁니다.",
+      "intent_key": "response_schema",
+      "symbols": [
+        "response_schema"
+      ],
+      "evidence": [],
+      "risk": "low",
+      "matched_phrase": "응답 스키마"
+    },
+    "outcome_summary": "도착 시각이 사용자의 조용한 시간(22:00–08:00) 안입니다. 알림을 만들지 않고 다음 근무 시간 대기열로 넘깁니다.",
+    "next_action": "",
+    "question": "조용한 시간(22:00–08:00)에 도착했습니다. 다음 근무 시간에 처리할까요, 지금 바로 진행할까요?",
+    "verification": [],
+    "approval": {
+      "required": false,
+      "actions": [],
+      "decision": "",
+      "comment": "",
+      "decided_by": "",
+      "decided_at": ""
+    },
+    "effects": [],
+    "artifacts": {
+      "question": "runs/run-20261214-175922-008/question.md"
+    },
+    "timeline": [
+      {
+        "n": 1,
+        "at": "2026-12-14T17:59:22+09:00",
+        "kind": "event",
+        "summary": "이벤트 수신: issue_opened / pulse-ledger / 도착 2026-12-14T23:10:00+09:00 / 응답 스키마를 더 줄여야 할 것 같아요. transfer 응답을 2개 필드로 바꾸는 안을 다시 검토해 주세요.",
+        "tool": "",
+        "detail": {}
+      },
+      {
+        "n": 2,
+        "at": "2026-12-14T17:59:22+09:00",
+        "kind": "profile",
+        "summary": "프로필 적용: 김동기 · default.json",
+        "tool": "",
+        "detail": {}
+      },
+      {
+        "n": 3,
+        "at": "2026-12-14T17:59:22+09:00",
+        "kind": "triage",
+        "summary": "hold (quiet_hours) — 도착 시각이 사용자의 조용한 시간(22:00–08:00) 안입니다. 알림을 만들지 않고 다음 근무 시간 대기열로 넘깁니다.",
+        "tool": "",
+        "detail": {}
+      },
+      {
+        "n": 4,
+        "at": "2026-12-14T17:59:22+09:00",
+        "kind": "hold",
+        "summary": "모델 호출 없이 보류: quiet_hours",
+        "tool": "",
+        "detail": {}
+      }
+    ]
+  },
+  "event": {
+    "id": "evt-2026-12-14-008",
+    "type": "issue_opened",
+    "repo": "pulse-ledger",
+    "received_at": "2026-12-14T23:10:00+09:00",
+    "request": "응답 스키마를 더 줄여야 할 것 같아요. transfer 응답을 2개 필드로 바꾸는 안을 다시 검토해 주세요.",
+    "actor": "jihye.park",
+    "source": "github:webhook",
+    "payload": {
+      "issue_number": 187,
+      "title": "[ledger] 응답 스키마 재검토",
+      "labels": [
+        "api"
+      ]
+    },
+    "fingerprint": "5c99880702f60003"
+  },
+  "settings": {
+    "project_root": "<project>",
+    "repo_path": "<repo>/work/pulse-ledger",
+    "events": "<project>/data/events/demo.jsonl",
+    "profile": "<project>/data/profile/default.json",
+    "specforge_scripts": "<specforge>/skills/specforge/scripts",
+    "model": "scripted",
+    "max_verify_attempts": 3
+  },
+  "plan": {},
+  "verify_attempts": 0,
+  "findings": []
+}

@@ -1,0 +1,94 @@
+{
+  "schema": "nightshift.trace/1",
+  "generated_at": "2026-12-14T17:59:21+09:00",
+  "record": {
+    "run_id": "run-20261214-175921-007",
+    "event_id": "evt-2026-12-14-007",
+    "status": "silent",
+    "started_at": "2026-12-14T17:59:21+09:00",
+    "updated_at": "2026-12-14T17:59:21+09:00",
+    "thread_id": "thread-run-20261214-175921-007",
+    "model_mode": "scripted",
+    "triage": {
+      "action": "silence",
+      "code": "duplicate_fingerprint",
+      "reason": "같은 작업 지문(fingerprint a858ad16711b3b19)이 이미 처리되었습니다 (run run-20261214-175912-001, 결과 executed).",
+      "intent_key": "",
+      "symbols": [],
+      "evidence": [],
+      "risk": "low",
+      "matched_phrase": ""
+    },
+    "outcome_summary": "같은 작업 지문(fingerprint a858ad16711b3b19)이 이미 처리되었습니다 (run run-20261214-175912-001, 결과 executed).",
+    "next_action": "",
+    "question": "",
+    "verification": [],
+    "approval": {
+      "required": false,
+      "actions": [],
+      "decision": "",
+      "comment": "",
+      "decided_by": "",
+      "decided_at": ""
+    },
+    "effects": [],
+    "artifacts": {},
+    "timeline": [
+      {
+        "n": 1,
+        "at": "2026-12-14T17:59:21+09:00",
+        "kind": "event",
+        "summary": "이벤트 수신: issue_opened / pulse-ledger / 도착 2026-12-14T16:44:00+09:00 / 부분 환불 기능이 필요합니다. 송금 전체가 아니라 일부 금액만 되돌릴 수 있어야 하고, 원 거래 기록은 그대로 남아야 합니다.",
+        "tool": "",
+        "detail": {}
+      },
+      {
+        "n": 2,
+        "at": "2026-12-14T17:59:21+09:00",
+        "kind": "profile",
+        "summary": "프로필 적용: 김동기 · default.json",
+        "tool": "",
+        "detail": {}
+      },
+      {
+        "n": 3,
+        "at": "2026-12-14T17:59:21+09:00",
+        "kind": "triage",
+        "summary": "silence (duplicate_fingerprint) — 같은 작업 지문(fingerprint a858ad16711b3b19)이 이미 처리되었습니다 (run run-20261214-175912-001, 결과 executed).",
+        "tool": "",
+        "detail": {}
+      }
+    ]
+  },
+  "event": {
+    "id": "evt-2026-12-14-007",
+    "type": "issue_opened",
+    "repo": "pulse-ledger",
+    "received_at": "2026-12-14T16:44:00+09:00",
+    "request": "부분 환불 기능이 필요합니다. 송금 전체가 아니라 일부 금액만 되돌릴 수 있어야 하고, 원 거래 기록은 그대로 남아야 합니다.",
+    "actor": "jihye.park",
+    "source": "github:webhook:retry",
+    "payload": {
+      "issue_number": 184,
+      "title": "[ledger] 부분 환불 지원 요청",
+      "labels": [
+        "feature",
+        "ledger"
+      ],
+      "delivery": "retry-2"
+    },
+    "fingerprint": "a858ad16711b3b19"
+  },
+  "settings": {
+    "project_root": "<project>",
+    "repo_path": "<repo>/work/pulse-ledger",
+    "events": "<project>/data/events/demo.jsonl",
+    "profile": "<project>/data/profile/default.json",
+    "specforge_scripts": "<specforge>/skills/specforge/scripts",
+    "model": "scripted",
+    "max_verify_attempts": 3
+  },
+  "plan": {},
+  "verify_attempts": 0,
+  "findings": []
+}

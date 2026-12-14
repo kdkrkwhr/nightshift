@@ -1,0 +1,597 @@
+{
+  "schema": "nightshift.trace/1",
+  "generated_at": "2026-12-14T17:59:13+09:00",
+  "record": {
+    "run_id": "run-20261214-175912-001",
+    "event_id": "evt-2026-12-14-001",
+    "status": "executed",
+    "started_at": "2026-12-14T17:59:12+09:00",
+    "updated_at": "2026-12-14T17:59:13+09:00",
+    "thread_id": "thread-run-20261214-175912-001",
+    "model_mode": "scripted",
+    "triage": {
+      "action": "act",
+      "code": "actionable_request",
+      "reason": "'일부 금액만' 요청이 구체적이고 저장소에 아직 없어 스펙 작성으로 넘깁니다.",
+      "intent_key": "partial_refund",
+      "symbols": [
+        "refund",
+        "partial_reversal",
+        "partial_refund"
+      ],
+      "evidence": [],
+      "risk": "low",
+      "matched_phrase": "일부 금액만"
+    },
+    "outcome_summary": "검증 PASS 스펙을 저장소 specs/ 에 적용하고 Agent Hub 보드에 카드를 만들었습니다. PR 은 dry-run 초안만 생성했습니다.",
+    "next_action": "코딩 에이전트가 카드 NS-xxx 작업지시서대로 구현하면 됩니다.",
+    "question": "",
+    "verification": [
+      {
+        "attempt": 1,
+        "verdict": "PASS",
+        "score": 100,
+        "spec_path": "specs/2026-12-14-partial-refund.md",
+        "failures": [],
+        "summary": "0 error / 0 warning"
+      }
+    ],
+    "approval": {
+      "required": true,
+      "actions": [
+        {
+          "name": "apply_spec",
+          "args": {
+            "spec_path": "specs/2026-12-14-partial-refund.md"
+          },
+          "description": "Tool execution requires approval\n\nTool: apply_spec\nArgs: {'spec_path': 'specs/2026-12-14-partial-refund.md'}"
+        },
+        {
+          "name": "publish_card",
+          "args": {
+            "lane": "",
+            "title": "",
+            "note": "부분 환불 스펙과 작업지시서입니다. v1 응답 필드는 동결 유지했습니다."
+          },
+          "description": "Tool execution requires approval\n\nTool: publish_card\nArgs: {'lane': '', 'title': '', 'note': '부분 환불 스펙과 작업지시서입니다. v1 응답 필드는 동결 유지했습니다.'}"
+        },
+        {
+          "name": "prepare_pull_request",
+          "args": {
+            "title": "[nightshift] 부분 환불 기능이 필요합니다. 송금 전체가 아니라 일부 금액만 되돌릴 수 있어야 하고, 원 거래 기록은 그대",
+            "body": "부분 환불 스펙과 작업지시서입니다. v1 응답 필드는 동결 유지했습니다."
+          },
+          "description": "Tool execution requires approval\n\nTool: prepare_pull_request\nArgs: {'title': '[nightshift] 부분 환불 기능이 필요합니다. 송금 전체가 아니라 일부 금액만 되돌릴 수 있어야 하고, 원 거래 기록은 그대', 'body': '부분 환불 스펙과 작업지시서입니다. v1 응답 필드는 동결 유지했습니다.'}"
+        }
+      ],
+      "decision": "approve",
+      "comment": "부분 환불 스펙 승인. v1 응답 필드는 그대로 두고 서비스 함수로만 추가해 주세요.",
+      "decided_by": "김동기",
+      "decided_at": "2026-12-14T17:59:13+09:00"
+    },
+    "effects": [
+      {
+        "kind": "apply_spec",
+        "target": "specs/2026-12-14-partial-refund.md",
+        "detail": "검증 통과 스펙 2026-12-14-partial-refund.md 적용",
+        "sha256_before": null,
+        "sha256_after": "d595173f47ff0aa007b57c43906c363a6a75a99569af10d30e471acde9a1e26e",
+        "dry_run": false
+      },
+      {
+        "kind": "publish_card",
+        "target": "board/NS-001",
+        "detail": "planned 레인에 카드 생성 (Task Specification: partial refund for pulse-ledger)",
+        "sha256_before": null,
+        "sha256_after": "ebe747bb344475e62830e22199ca3f419ab1a1c491e970fd3c163a402237fc16",
+        "dry_run": false
+      },
+      {
+        "kind": "prepare_pull_request",
+        "target": "outbox/pr-run-20261214-175912-001.json",
+        "detail": "PR 초안 생성 (push 없음, dry-run)",
+        "sha256_before": null,
+        "sha256_after": "fe097f323ee43c27e07716022556cd1ab5ff721a74134c4a3aa3ace9464ffa2d",
+        "dry_run": true
+      }
+    ],
+    "artifacts": {
+      "spec_draft": "runs/run-20261214-175912-001/staging/specs/2026-12-14-partial-refund.md",
+      "pr_draft": "outbox/pr-run-20261214-175912-001.json",
+      "applied_spec": "work/pulse-ledger/specs/2026-12-14-partial-refund.md",
+      "kanban_card": "board/cards/NS-001.md"
+    },
+    "timeline": [
+      {
+        "n": 1,
+        "at": "2026-12-14T17:59:12+09:00",
+        "kind": "event",
+        "summary": "이벤트 수신: issue_opened / pulse-ledger / 도착 2026-12-14T09:05:00+09:00 / 부분 환불 기능이 필요합니다. 송금 전체가 아니라 일부 금액만 되돌릴 수 있어야 하고, 원 거래 기록은 그대로 남아야 합니다.",
+        "tool": "",
+        "detail": {}
+      },
+      {
+        "n": 2,
+        "at": "2026-12-14T17:59:12+09:00",
+        "kind": "profile",
+        "summary": "프로필 적용: 김동기 · default.json",
+        "tool": "",
+        "detail": {}
+      },
+      {
+        "n": 3,
+        "at": "2026-12-14T17:59:12+09:00",
+        "kind": "triage",
+        "summary": "act (actionable_request) — '일부 금액만' 요청이 구체적이고 저장소에 아직 없어 스펙 작성으로 넘깁니다.",
+        "tool": "",
+        "detail": {}
+      },
+      {
+        "n": 4,
+        "at": "2026-12-14T17:59:12+09:00",
+        "kind": "phase",
+        "summary": "LangGraph 실행 0.40s",
+        "tool": "",
+        "detail": {}
+      },
+      {
+        "n": 5,
+        "at": "2026-12-14T17:59:12+09:00",
+        "kind": "prompt",
+        "summary": "이벤트 `evt-2026-12-14-001` (issue_opened) 가 도착했습니다.\n- 저장소: pulse-ledger (대상 경로: <repo>/work/pulse-ledger)\n- 보낸 사람: jihye.park\n- 요청: 부분 환불 기능이 필요합니다. 송금 전체가 아니라 일부 금액만 되돌릴 수 있어야 하고, 원 거래 기록은 그대로 남아야 합니다.\n- payload: {'issue_number': 184, 'title': '[ledger] 부분 환불 지원 요청', 'labels': ['feature', 'ledger']}\n- 무개입 게이트 판단: act (actionable_request) — '일부 금액만' 요청이 구체적이고 저장소에 아직 없어 스펙 작성으로 넘깁니다.\n- 위험도: low\n\n지금 할 일: 저장소를 읽고 근거를 모은 뒤, 이 요청을 실행 가능한 스펙으로 만들고 specforge 로 검증하세요. 바깥 반영이 필요하면 승인 도구를 호출하고, 마지막에 finish 로 결론을 남기세요.",
+        "tool": "",
+        "detail": {}
+      },
+      {
+        "n": 6,
+        "at": "2026-12-14T17:59:12+09:00",
+        "kind": "tool_call",
+        "summary": "repo_scan({})",
+        "tool": "repo_scan",
+        "detail": {
+          "args": {}
+        }
+      },
+      {
+        "n": 7,
+        "at": "2026-12-14T17:59:12+09:00",
+        "kind": "tool_result",
+        "summary": "{\"target\": {\"path\": \"<repo>/work/pulse-ledger\", \"name\": \"pulse-ledger\"}, \"identity\": {\"name\": \"pulse-ledger\", \"primary_language\": \"Python\", \"languages\": [{\"name\": \"Python\", \"files\": 7, \"evidence\": [\"requirements.txt\", \"pyproject.toml\", \"7x.py\"]}, {\"name\": \"Markdown\", \"files\": 3, \"evidence\": [\"3x.md\"]}], \"frameworks\": [{\"name\": \"pytest\", \"evidence\": \"pytest\"}], \"package_manager\": \"pip\", \"manifests\": [{\"path\": \"pyproject.toml\", \"kind\": \"python\"}, {\"path\": \"requirements.txt\", \"kind\": \"python\"}], \"runtime\": {\"python\": \">=3.10\"}, \"game_engine\": null,… (+2826 chars)",
+        "tool": "repo_scan",
+        "detail": {
+          "content": "{\"target\": {\"path\": \"<repo>/work/pulse-ledger\", \"name\": \"pulse-ledger\"}, \"identity\": {\"name\": \"pulse-ledger\", \"primary_language\": \"Python\", \"languages\": [{\"name\": \"Python\", \"files\": 7, \"evidence\": [\"requirements.txt\", \"pyproject.toml\", \"7x.py\"]}, {\"name\": \"Markdown\", \"files\": 3, \"evidence\": [\"3x.md\"]}], \"frameworks\": [{\"name\": \"pytest\", \"evidence\": \"pytest\"}], \"package_manager\": \"pip\", \"manifests\": [{\"path\": \"pyproject.toml\", \"kind\": \"python\"}, {\"path\": \"requirements.txt\", \"kind\": \"python\"}], \"runtime\": {\"python\": \">=3.10\"}, \"game_engine\": null, \"entry_points\": [], \"has_tests\": true, \"test_dirs\": [\"tests\"]}, \"docs\": {\"mode\": \"REPO_DOCS\", \"recommended_branch\": \"REPO_DOCS\", \"sources\": [{\"path\": \"AGENTS.md\", \"kind\": \"root-doc\", \"bytes\": 1405, \"headings\": [{\"level\": 1, \"text\": \"Agent rules — pulse-ledger\"}, {\"level\": 2, \"text\": \"Public API compatibility\"}, {\"level\": 2, \"text\": \"Money\"}, {\"level\": 2, \"text\": \"Append-only ledger\"}, {\"level\": 2, \"text\": \"Dependencies and locks\"}, {\"level\": 2, \"text\": \"Tests\"}, {\"level\": 2, \"text\": \"Scope\"}], \"heading_count\": 7}, {\"path\": \"README.md\", \"kind\": \"root-doc\", \"bytes\": 1058, \"headings\": [{\"level\": 1, \"text\": \"pulse-ledger\"}, {\"level\": 2, \"text\": \"Layout\"}, {\"level\": 2, \"text\": \"Run the API adapter locally\"}, {\"level\": 2, \"text\": \"Development\"}], \"heading_count\": 4}, {\"path\": \"docs/architecture.md\", \"kind\": \"doc-dir\", \"bytes\": 1419, \"headings\": [{\"level\": 1, \"text\": \"pulse-ledger architecture\"}, {\"level\": 2, \"text\": \"Entry model\"}, {\"level\": 2, \"text\": \"Reversal model\"}, {\"level\": 2, \"text\": \"What does not exist yet\"}, {\"level\": 2, \"text\": \"API adapter\"}, {\"level\": 2, \"text\": \"Verification\"}], \"heading_count\": 6}], \"source_count\": 3, \"heading_count\": 17, \"agent_instructions\": [\"AGENTS.m… (+1626 chars)"
+        }
+      },
+      {
+        "n": 8,
+        "at": "2026-12-14T17:59:12+09:00",
+        "kind": "tool_call",
+        "summary": "repo_read({\"path\": \"src/pulse_ledger/service.py\"})",
+        "tool": "repo_read",
+        "detail": {
+          "args": {
+            "path": "src/pulse_ledger/service.py"
+          }
+        }
+      },
+      {
+        "n": 9,
+        "at": "2026-12-14T17:59:12+09:00",
+        "kind": "tool_result",
+        "summary": "{\"path\": \"src/pulse_ledger/service.py\", \"total_lines\": 88, \"start\": 1, \"lines\": [\"   1: \\\"\\\"\\\"Ledger operations. Pure functions: an entry list in, a new entry list out.\", \"   2: \", \"   3: The ledger is append-only. `transfer()` adds two entries; `cancel_transfer()` adds\", \"   4: two opposite entries. `balance()` derives the current amount from the whole list,\", \"   5: so no running total is ever stored.\", \"   6: \\\"\\\"\\\"\", \"   7: \", \"   8: from __future__ import annotations\", \"   9: \", \"  10: from .models import Entry\", \"  11: \", \"  12: \", \"  13: def _find(entries: list[Entry], entry_id: str) ->… (+3240 chars)",
+        "tool": "repo_read",
+        "detail": {
+          "content": "{\"path\": \"src/pulse_ledger/service.py\", \"total_lines\": 88, \"start\": 1, \"lines\": [\"   1: \\\"\\\"\\\"Ledger operations. Pure functions: an entry list in, a new entry list out.\", \"   2: \", \"   3: The ledger is append-only. `transfer()` adds two entries; `cancel_transfer()` adds\", \"   4: two opposite entries. `balance()` derives the current amount from the whole list,\", \"   5: so no running total is ever stored.\", \"   6: \\\"\\\"\\\"\", \"   7: \", \"   8: from __future__ import annotations\", \"   9: \", \"  10: from .models import Entry\", \"  11: \", \"  12: \", \"  13: def _find(entries: list[Entry], entry_id: str) -> Entry | None:\", \"  14:     for entry in entries:\", \"  15:         if entry.entry_id == entry_id:\", \"  16:             return entry\", \"  17:     return None\", \"  18: \", \"  19: \", \"  20: def transfer(\", \"  21:     entries: list[Entry],\", \"  22:     source: str,\", \"  23:     destination: str,\", \"  24:     amount_cents: int,\", \"  25:     transfer_id: str,\", \"  26: ) -> list[Entry]:\", \"  27:     \\\"\\\"\\\"Move `amount_cents` from `source` to `destination` by appending two entries.\\\"\\\"\\\"\", \"  28:     if amount_cents <= 0:\", \"  29:         raise ValueError(\\\"amount_cents must be positive\\\")\", \"  30:     if source == destination:\", \"  31:         raise ValueError(\\\"source and destination must differ\\\")\", \"  32:     if _find(entries, f\\\"{transfer_id}-out\\\") is not None:\", \"  33:         raise ValueError(f\\\"duplicate transfer id: {transfer_id}\\\")\", \"  34: \", \"  35:     return [\", \"  36:         *entries,\", \"  37:         Entry(\", \"  38:             entry_id=f\\\"{transfer_id}-out\\\",\", \"  39:             account=source,\", \"  40:             amount_cents=-amount_cents,\", \"  41:             memo=f\\\"transfer {transfer_id} to {destination}\\\",\", \"  42:         ),\", \"  43:         Entry(\", \"  44:       … (+2040 chars)"
+        }
+      },
+      {
+        "n": 10,
+        "at": "2026-12-14T17:59:12+09:00",
+        "kind": "tool_call",
+        "summary": "repo_read({\"path\": \"docs/architecture.md\"})",
+        "tool": "repo_read",
+        "detail": {
+          "args": {
+            "path": "docs/architecture.md"
+          }
+        }
+      },
+      {
+        "n": 11,
+        "at": "2026-12-14T17:59:12+09:00",
+        "kind": "tool_result",
+        "summary": "{\"path\": \"docs/architecture.md\", \"total_lines\": 46, \"start\": 1, \"lines\": [\"   1: # pulse-ledger architecture\", \"   2: \", \"   3: ## Entry model\", \"   4: \", \"   5: The ledger is a single append-only list of `Entry` records. Each record has a signed\", \"   6: `amount_cents` and belongs to one account. Two entries make a transfer:\", \"   7: \", \"   8: ```\", \"   9: tr-0001-out  alice  -10000\", \"  10: tr-0001-in   bob    +10000\", \"  11: ```\", \"  12: \", \"  13: `balance(entries, account)` sums the account's entries. There is no stored running total, so a\", \"  14: balance can never drift from the entries … (+1307 chars)",
+        "tool": "repo_read",
+        "detail": {
+          "content": "{\"path\": \"docs/architecture.md\", \"total_lines\": 46, \"start\": 1, \"lines\": [\"   1: # pulse-ledger architecture\", \"   2: \", \"   3: ## Entry model\", \"   4: \", \"   5: The ledger is a single append-only list of `Entry` records. Each record has a signed\", \"   6: `amount_cents` and belongs to one account. Two entries make a transfer:\", \"   7: \", \"   8: ```\", \"   9: tr-0001-out  alice  -10000\", \"  10: tr-0001-in   bob    +10000\", \"  11: ```\", \"  12: \", \"  13: `balance(entries, account)` sums the account's entries. There is no stored running total, so a\", \"  14: balance can never drift from the entries that produced it.\", \"  15: \", \"  16: ## Reversal model\", \"  17: \", \"  18: `cancel_transfer(entries, transfer_id)` appends the opposite pair:\", \"  19: \", \"  20: ```\", \"  21: tr-0001-cancel-out  alice  +10000\", \"  22: tr-0001-cancel-in   bob    -10000\", \"  23: ```\", \"  24: \", \"  25: The original pair stays in the list, which keeps the audit trail intact. A second cancel of the\", \"  26: same transfer raises `ValueError` because `tr-0001-cancel-out` already exists.\", \"  27: \", \"  28: ## What does not exist yet\", \"  29: \", \"  30: - Partial reversal. `cancel_transfer()` reverses the full amount of the transfer. There is no\", \"  31:   `amount_cents` argument and no partial-refund entry pair.\", \"  32: - A v2 router. `src/pulse_ledger/api.py` holds a single `ROUTES` table for v1.\", \"  33: \", \"  34: ## API adapter\", \"  35: \", \"  36: `api.py` maps request dicts to `(status, body)` tuples. It imports no web framework; the deployment\", \"  37: supplies the router. Response fields for v1 are frozen (see `AGENTS.md`).\", \"  38: \", \"  39: ## Verification\", \"  40: \", \"  41: ```bash\", \"  42: python -m pytest -q\", \"  43: ```\", \"  44: \", \"  45: The suite covers append-only transfer, reversal, double-can… (+107 chars)"
+        }
+      },
+      {
+        "n": 12,
+        "at": "2026-12-14T17:59:12+09:00",
+        "kind": "tool_call",
+        "summary": "repo_grep({\"pattern\": \"refund|reversal\", \"glob\": \"**/*.py\"})",
+        "tool": "repo_grep",
+        "detail": {
+          "args": {
+            "pattern": "refund|reversal",
+            "glob": "**/*.py"
+          }
+        }
+      },
+      {
+        "n": 13,
+        "at": "2026-12-14T17:59:12+09:00",
+        "kind": "tool_result",
+        "summary": "{\"pattern\": \"refund|reversal\", \"count\": 0, \"hits\": []}",
+        "tool": "repo_grep",
+        "detail": {
+          "content": "{\"pattern\": \"refund|reversal\", \"count\": 0, \"hits\": []}"
+        }
+      },
+      {
+        "n": 14,
+        "at": "2026-12-14T17:59:12+09:00",
+        "kind": "tool_call",
+        "summary": "draft_spec({\"plan_json\": \"{\\\"title\\\": \\\"Task Specification: partial refund for pulse-ledger\\\", \\\"request\\\": \\\"부분 환불 기능이 필요합니다. 송금 전체가 아니라 일부 금액만 되돌릴 수 있어야 하고, 원 거래 기록은 그대로 남아야 합니다.\\\", \\\"objective\\\": \\\"운영자가 한 건의 송금 중 일부 금액만 되돌릴 수 있게… (+4357 chars))",
+        "tool": "draft_spec",
+        "detail": {
+          "args": {
+            "plan_json": "{\"title\": \"Task Specification: partial refund for pulse-ledger\", \"request\": \"부분 환불 기능이 필요합니다. 송금 전체가 아니라 일부 금액만 되돌릴 수 있어야 하고, 원 거래 기록은 그대로 남아야 합니다.\", \"objective\": \"운영자가 한 건의 송금 중 일부 금액만 되돌릴 수 있게 한다. 작업 후 `service.refund(entries, transfer_id, amount_cents)` 는 원 송금의 반대 방향 엔트리 `<id>-refund-out` / `<id>-refund-in` 을 금액만큼 append 하고, 원 엔트리는 그대로 둔다. `amount_cents` 를 생략하면 전액 환불이며 기존 `cancel_transfer` 와 같은 잔액 결과를 낸다.\", \"non_goals\": [\"v2 API 라우터 분리\", \"통화 변환\", \"DB 영속화 변경\"], \"in_scope\": [\"`src/pulse_ledger/service.py` 에 refund() 와 누적 환불 금액 검증 추가\", \"부분 환불·누적 초과·중복 전액 환불 테스트 추가\", \"`docs/architecture.md` 의 Partial reversal 절에 refund 규칙 기록\"], \"out_of_scope\": [\"`src/pulse_ledger/api.py` 의 v1 응답 필드 변경\", \"정산 리포트, 통화 변환, 저장소 형식 변경\"], \"evidence\": [{\"claim\": \"송금은 반대 부호 엔트리 두 개를 append 한다\", \"cite\": \"`src/pulse_ledger/service.py:20`\", \"confidence\": \"high\"}, {\"claim\": \"취소는 cancel_transfer 가 반대 엔트리를 append 한다\", \"cite\": \"`src/pulse_ledger/service.py:52`\", \"confidence\": \"high\"}, {\"claim\": \"잔액은 엔트리 합계로 계산한다\", \"cite\": \"`src/pulse_ledger/service.py:78`\", \"confidence\": \"high\"}, {\"claim\": \"부분 반전(partial reversal)은 아직 구현이 없다\", \"cite\": \"`docs/architecture.md:30`\", \"confidence\": \"high\"}, {\"claim\": \"테스트는 pytest 로 실행한다\", \"cite\": \"`tests/test_service.py`\", \"confidence\": \"high\"}], \"assumptions\": [{\"id\": \"A1\", \"text\": \"부분 환불도 원 엔트리를 남기고 반대 엔트리를 append 하는 방식이다.\", \"why\": \"`docs/architecture.md` 의 reversal 모델이 append-only 를 고정한다.\", \"falsify\": \"`docs/architecture.md` 의 Partial reversal 절을 다시 읽고 원장 불변 규칙 확인\"}, {\"id\": \"A2\", \"text\": \"같은 송금에 부분 환불을 여러 번 호출할 수 있고, 누적 환불액이 원 금액을 넘으면 ValueError 다.\", \"why\": \"`AGENTS.md` 의 append-only 규칙과 기존 ValueError → 400 매핑을 그대로 쓴다.\", \"falsify\": \"`tests/test_service.py` 의 cancel 테스트와 `src/pulse_ledger/api.py` 의 ValueError 매핑 확인\"}, {\"id\": \"A3\", \"text\": \"v1 응답 필드는 동결이라 refund 는 API 를 통하지 않고 서비스 함수로만 추가한다.\", \"why\": \"`AGENTS.md` 의 Public API compatibility 절이 v1 필드를 frozen 으로 정한다.\", \"falsify\": \"`AGENTS.md` 의 Public API compatibility 절 확인\"}], \"open_questions\": [{\"text\": \"부분 환불을 1회로 제한할지, 누적 합계 검증으로 여러 번 허용할지\", \"recommendation\": \"누적 합계 검증으로 여러 번 허용한다. 운영 중 부분 환불이 실제로 나뉘어 들어온다.\"}], \"target_files\": [{\"path\": \"src/pulse_ledger/service.py\", \"action\": \"MODIFY\", \"purpose\": \"refund() 와 누적 환불 검증 추가\"}, {\"path\": \"[NEW] tests/test_refund.py\", \"action\": \"CREATE [NEW]\", \"purpose\": \"부분 환불 3케이스\"}, {\"path\": \"docs/architecture.md\", \"action\": \"MODIFY\", \"purpose\": \"Partial reversal 절에 refund 규칙 기록\"}], \"steps\": [{\"title\": \"Add refund() to the ledger service\", \"files\": [\"src/pulse_ledger/service.py\"], \"change\": \"`refund(entries, transfer_id, amount_cents=None) -> list[Entry]` 를 추가한다. `<id>-out`/`<id>-in` 이 없으면 `ValueError(f\\\"unknown transfer: {transfer_id}\\\")`. `amount_cents` 가 None 이면 원 금액 전액, 지정하면 그 금액. 이미 환불된 누적액 + 요청액 > 원 금액이면 `ValueError(f\\\"refund exceeds transfer: {transfer_id}\\\")`. 성공 시 `<id>-refund-out`(원 출금 계좌, +요청액) 과 `<id>-refund-in`(원 입금 계좌, -요청액) 을 append 한다.\", \"why\": \"E1, E2, E3, A1, A2\", \"verify\": \"`python -m pytest -q tests/test_refund.py` 가 통과한다.\"}, {\"title\": \"Write the refund tests\", \"files\": [\"[NEW] tests/test_refund.py\"], \"change\": \"pytest 3케이스: 10,000원 송금의 3,000원 부분 환불 후 alice -7,000 / bob +7,000, 누적 환불이 원 금액을 넘으면 ValueError, 전액 환불 후 다시 환불하면 ValueError. 기존 테스트와 같은 `sys.path.insert` import 방식을 쓴다.\", \"why\": \"완료 기준을 테스트로 고정한다.\", \"verify\": \"`python -m pytest -q` 가 12개 테스트로 통과한다.\"}, {\"title\": \"Record the refund rule in the architecture doc\", \"files\": [\"docs/architecture.md\"], \"change\": \"Partial reversal 절에 refund 의 append 규칙과 누적 한도 규칙을 2문장으로 추가한다.\", \"why\": \"A1, A2 를 다음 사람이 문서로 확인할 수 있게 한다.\", \"verify\": \"`git diff --stat docs/architecture.md` 에서 2줄 이상 추가를 확인한다.\"}], \"done_criteria\": [\"`python -m pytest -q` 가 exit 0 이고 12개 테스트가 통과한다.\", \"10,000원 송금의 3,000원 환불 후 balance(alice) == -7000, balance(bob) == 7000 이다.\", \"누적 환불이 원 금액을 넘는 요청은 ValueError 를 낸다.\", \"`git status --porcelain` 에 Target Files 외 변경이 없다.\", \"새 의존성이 추가되지 않는다.\"], \"guardrails\": [\"`uv.lock` 직접 수정·`requirements.txt` 손편집은 금지이며 필요하면 도구로 재생성한다.\"], \"verification_commands\": [\"python -m unittest discover -s tests -v\", \"python -m pytest -q\"], \"expected_result\": [\"`python -m pytest -q` 가 exit 0 으로 끝나고 12개 테스트가 보고된다.\"], \"rollback\": \"적용 커밋을 revert 하고 `src/pulse_ledger/service.py`, `docs/architecture.md` 만 되돌린다. 데이터 마이그레이션은 없다.\"}",
+            "filename": "2026-12-14-partial-refund.md"
+          }
+        }
+      },
+      {
+        "n": 15,
+        "at": "2026-12-14T17:59:12+09:00",
+        "kind": "tool_result",
+        "summary": "{\"spec_path\": \"specs/2026-12-14-partial-refund.md\", \"bytes\": 7402, \"sha256\": \"d595173f47ff0aa007b57c43906c363a6a75a99569af10d30e471acde9a1e26e\", \"target_files\": [\"src/pulse_ledger/service.py\", \"[NEW] tests/test_refund.py\", \"docs/architecture.md\"]}",
+        "tool": "draft_spec",
+        "detail": {
+          "content": "{\"spec_path\": \"specs/2026-12-14-partial-refund.md\", \"bytes\": 7402, \"sha256\": \"d595173f47ff0aa007b57c43906c363a6a75a99569af10d30e471acde9a1e26e\", \"target_files\": [\"src/pulse_ledger/service.py\", \"[NEW] tests/test_refund.py\", \"docs/architecture.md\"]}"
+        }
+      },
+      {
+        "n": 16,
+        "at": "2026-12-14T17:59:12+09:00",
+        "kind": "tool_call",
+        "summary": "verify_spec({\"spec_path\": \"specs/2026-12-14-partial-refund.md\"})",
+        "tool": "verify_spec",
+        "detail": {
+          "args": {
+            "spec_path": "specs/2026-12-14-partial-refund.md"
+          }
+        }
+      },
+      {
+        "n": 17,
+        "at": "2026-12-14T17:59:12+09:00",
+        "kind": "tool_result",
+        "summary": "{\"attempt\": 1, \"verdict\": \"PASS\", \"score\": 100, \"error_count\": 0, \"warning_count\": 0, \"failures\": [], \"missing_paths\": [], \"budget_left\": 2}",
+        "tool": "verify_spec",
+        "detail": {
+          "content": "{\"attempt\": 1, \"verdict\": \"PASS\", \"score\": 100, \"error_count\": 0, \"warning_count\": 0, \"failures\": [], \"missing_paths\": [], \"budget_left\": 2}"
+        }
+      },
+      {
+        "n": 18,
+        "at": "2026-12-14T17:59:12+09:00",
+        "kind": "tool_call",
+        "summary": "apply_spec({\"spec_path\": \"specs/2026-12-14-partial-refund.md\"})",
+        "tool": "apply_spec",
+        "detail": {
+          "args": {
+            "spec_path": "specs/2026-12-14-partial-refund.md"
+          }
+        }
+      },
+      {
+        "n": 19,
+        "at": "2026-12-14T17:59:12+09:00",
+        "kind": "tool_call",
+        "summary": "publish_card({\"lane\": \"\", \"title\": \"\", \"note\": \"부분 환불 스펙과 작업지시서입니다. v1 응답 필드는 동결 유지했습니다.\"})",
+        "tool": "publish_card",
+        "detail": {
+          "args": {
+            "lane": "",
+            "title": "",
+            "note": "부분 환불 스펙과 작업지시서입니다. v1 응답 필드는 동결 유지했습니다."
+          }
+        }
+      },
+      {
+        "n": 20,
+        "at": "2026-12-14T17:59:12+09:00",
+        "kind": "tool_call",
+        "summary": "prepare_pull_request({\"title\": \"[nightshift] 부분 환불 기능이 필요합니다. 송금 전체가 아니라 일부 금액만 되돌릴 수 있어야 하고, 원 거래 기록은 그대\", \"body\": \"부분 환불 스펙과 작업지시서입니다. v1 응답 필드는 동결 유지했습니다.\"})",
+        "tool": "prepare_pull_request",
+        "detail": {
+          "args": {
+            "title": "[nightshift] 부분 환불 기능이 필요합니다. 송금 전체가 아니라 일부 금액만 되돌릴 수 있어야 하고, 원 거래 기록은 그대",
+            "body": "부분 환불 스펙과 작업지시서입니다. v1 응답 필드는 동결 유지했습니다."
+          }
+        }
+      },
+      {
+        "n": 21,
+        "at": "2026-12-14T17:59:12+09:00",
+        "kind": "interrupt",
+        "summary": "사람 승인 대기: apply_spec, publish_card, prepare_pull_request",
+        "tool": "",
+        "detail": {
+          "actions": [
+            {
+              "name": "apply_spec",
+              "args": {
+                "spec_path": "specs/2026-12-14-partial-refund.md"
+              },
+              "description": "Tool execution requires approval\n\nTool: apply_spec\nArgs: {'spec_path': 'specs/2026-12-14-partial-refund.md'}"
+            },
+            {
+              "name": "publish_card",
+              "args": {
+                "lane": "",
+                "title": "",
+                "note": "부분 환불 스펙과 작업지시서입니다. v1 응답 필드는 동결 유지했습니다."
+              },
+              "description": "Tool execution requires approval\n\nTool: publish_card\nArgs: {'lane': '', 'title': '', 'note': '부분 환불 스펙과 작업지시서입니다. v1 응답 필드는 동결 유지했습니다.'}"
+            },
+            {
+              "name": "prepare_pull_request",
+              "args": {
+                "title": "[nightshift] 부분 환불 기능이 필요합니다. 송금 전체가 아니라 일부 금액만 되돌릴 수 있어야 하고, 원 거래 기록은 그대",
+                "body": "부분 환불 스펙과 작업지시서입니다. v1 응답 필드는 동결 유지했습니다."
+              },
+              "description": "Tool execution requires approval\n\nTool: prepare_pull_request\nArgs: {'title': '[nightshift] 부분 환불 기능이 필요합니다. 송금 전체가 아니라 일부 금액만 되돌릴 수 있어야 하고, 원 거래 기록은 그대', 'body': '부분 환불 스펙과 작업지시서입니다. v1 응답 필드는 동결 유지했습니다.'}"
+            }
+          ]
+        }
+      },
+      {
+        "n": 22,
+        "at": "2026-12-14T17:59:13+09:00",
+        "kind": "decision",
+        "summary": "사람 결정: approve — 부분 환불 스펙 승인. v1 응답 필드는 그대로 두고 서비스 함수로만 추가해 주세요.",
+        "tool": "",
+        "detail": {}
+      },
+      {
+        "n": 23,
+        "at": "2026-12-14T17:59:13+09:00",
+        "kind": "phase",
+        "summary": "LangGraph 실행 0.17s",
+        "tool": "",
+        "detail": {}
+      },
+      {
+        "n": 24,
+        "at": "2026-12-14T17:59:13+09:00",
+        "kind": "tool_result",
+        "summary": "{\"applied\": \"specs/2026-12-14-partial-refund.md\", \"sha256\": \"d595173f47ff0aa007b57c43906c363a6a75a99569af10d30e471acde9a1e26e\", \"created\": true}",
+        "tool": "apply_spec",
+        "detail": {
+          "content": "{\"applied\": \"specs/2026-12-14-partial-refund.md\", \"sha256\": \"d595173f47ff0aa007b57c43906c363a6a75a99569af10d30e471acde9a1e26e\", \"created\": true}"
+        }
+      },
+      {
+        "n": 25,
+        "at": "2026-12-14T17:59:13+09:00",
+        "kind": "tool_result",
+        "summary": "{\"card_id\": \"NS-001\", \"lane\": \"planned\", \"workorder\": \"board/cards/NS-001.md\"}",
+        "tool": "publish_card",
+        "detail": {
+          "content": "{\"card_id\": \"NS-001\", \"lane\": \"planned\", \"workorder\": \"board/cards/NS-001.md\"}"
+        }
+      },
+      {
+        "n": 26,
+        "at": "2026-12-14T17:59:13+09:00",
+        "kind": "tool_result",
+        "summary": "{\"pr_draft\": \"<project>/outbox/pr-run-20261214-175912-001.json\", \"dry_run\": true, \"files\": [\"specs/2026-12-14-partial-refund.md\"]}",
+        "tool": "prepare_pull_request",
+        "detail": {
+          "content": "{\"pr_draft\": \"<project>/outbox/pr-run-20261214-175912-001.json\", \"dry_run\": true, \"files\": [\"specs/2026-12-14-partial-refund.md\"]}"
+        }
+      },
+      {
+        "n": 27,
+        "at": "2026-12-14T17:59:13+09:00",
+        "kind": "tool_call",
+        "summary": "finish({\"outcome\": \"executed\", \"summary\": \"검증 PASS 스펙을 저장소 specs/ 에 적용하고 Agent Hub 보드에 카드를 만들었습니다. PR 은 dry-run 초안만 생성했습니다.\", \"next_action\": \"코딩 에이전트가 카드 NS-xxx 작업지시서대로 구현하면 됩니다.\"})",
+        "tool": "finish",
+        "detail": {
+          "args": {
+            "outcome": "executed",
+            "summary": "검증 PASS 스펙을 저장소 specs/ 에 적용하고 Agent Hub 보드에 카드를 만들었습니다. PR 은 dry-run 초안만 생성했습니다.",
+            "next_action": "코딩 에이전트가 카드 NS-xxx 작업지시서대로 구현하면 됩니다."
+          }
+        }
+      },
+      {
+        "n": 28,
+        "at": "2026-12-14T17:59:13+09:00",
+        "kind": "tool_result",
+        "summary": "{\"ok\": true, \"outcome\": \"executed\"}",
+        "tool": "finish",
+        "detail": {
+          "content": "{\"ok\": true, \"outcome\": \"executed\"}"
+        }
+      },
+      {
+        "n": 29,
+        "at": "2026-12-14T17:59:13+09:00",
+        "kind": "model_message",
+        "summary": "실행을 마쳤습니다. 결과는 trace 와 보드에서 확인하세요.",
+        "tool": "",
+        "detail": {}
+      }
+    ]
+  },
+  "event": {
+    "id": "evt-2026-12-14-001",
+    "type": "issue_opened",
+    "repo": "pulse-ledger",
+    "received_at": "2026-12-14T09:05:00+09:00",
+    "request": "부분 환불 기능이 필요합니다. 송금 전체가 아니라 일부 금액만 되돌릴 수 있어야 하고, 원 거래 기록은 그대로 남아야 합니다.",
+    "actor": "jihye.park",
+    "source": "github:webhook",
+    "payload": {
+      "issue_number": 184,
+      "title": "[ledger] 부분 환불 지원 요청",
+      "labels": [
+        "feature",
+        "ledger"
+      ]
+    },
+    "fingerprint": "a858ad16711b3b19"
+  },
+  "settings": {
+    "project_root": "<project>",
+    "repo_path": "<repo>/work/pulse-ledger",
+    "events": "<project>/data/events/demo.jsonl",
+    "profile": "<project>/data/profile/default.json",
+    "specforge_scripts": "<specforge>/skills/specforge/scripts",
+    "model": "scripted",
+    "max_verify_attempts": 3
+  },
+  "plan": {
+    "title": "Task Specification: partial refund for pulse-ledger",
+    "request": "부분 환불 기능이 필요합니다. 송금 전체가 아니라 일부 금액만 되돌릴 수 있어야 하고, 원 거래 기록은 그대로 남아야 합니다.",
+    "objective": "운영자가 한 건의 송금 중 일부 금액만 되돌릴 수 있게 한다. 작업 후 `service.refund(entries, transfer_id, amount_cents)` 는 원 송금의 반대 방향 엔트리 `<id>-refund-out` / `<id>-refund-in` 을 금액만큼 append 하고, 원 엔트리는 그대로 둔다. `amount_cents` 를 생략하면 전액 환불이며 기존 `cancel_transfer` 와 같은 잔액 결과를 낸다.",
+    "non_goals": [
+      "v2 API 라우터 분리",
+      "통화 변환",
+      "DB 영속화 변경"
+    ],
+    "in_scope": [
+      "`src/pulse_ledger/service.py` 에 refund() 와 누적 환불 금액 검증 추가",
+      "부분 환불·누적 초과·중복 전액 환불 테스트 추가",
+      "`docs/architecture.md` 의 Partial reversal 절에 refund 규칙 기록"
+    ],
+    "out_of_scope": [
+      "`src/pulse_ledger/api.py` 의 v1 응답 필드 변경",
+      "정산 리포트, 통화 변환, 저장소 형식 변경"
+    ],
+    "evidence": [
+      {
+        "claim": "송금은 반대 부호 엔트리 두 개를 append 한다",
+        "cite": "`src/pulse_ledger/service.py:20`",
+        "confidence": "high"
+      },
+      {
+        "claim": "취소는 cancel_transfer 가 반대 엔트리를 append 한다",
+        "cite": "`src/pulse_ledger/service.py:52`",
+        "confidence": "high"
+      },
+      {
+        "claim": "잔액은 엔트리 합계로 계산한다",
+        "cite": "`src/pulse_ledger/service.py:78`",
+        "confidence": "high"
+      },
+      {
+        "claim": "부분 반전(partial reversal)은 아직 구현이 없다",
+        "cite": "`docs/architecture.md:30`",
+        "confidence": "high"
+      },
+      {
+        "claim": "테스트는 pytest 로 실행한다",
+        "cite": "`tests/test_service.py`",
+        "confidence": "high"
+      }
+    ],
+    "assumptions": [
+      {
+        "id": "A1",
+        "text": "부분 환불도 원 엔트리를 남기고 반대 엔트리를 append 하는 방식이다.",
+        "why": "`docs/architecture.md` 의 reversal 모델이 append-only 를 고정한다.",
+        "falsify": "`docs/architecture.md` 의 Partial reversal 절을 다시 읽고 원장 불변 규칙 확인"
+      },
+      {
+        "id": "A2",
+        "text": "같은 송금에 부분 환불을 여러 번 호출할 수 있고, 누적 환불액이 원 금액을 넘으면 ValueError 다.",
+        "why": "`AGENTS.md` 의 append-only 규칙과 기존 ValueError → 400 매핑을 그대로 쓴다.",
+        "falsify": "`tests/test_service.py` 의 cancel 테스트와 `src/pulse_ledger/api.py` 의 ValueError 매핑 확인"
+      },
+      {
+        "id": "A3",
+        "text": "v1 응답 필드는 동결이라 refund 는 API 를 통하지 않고 서비스 함수로만 추가한다.",
+        "why": "`AGENTS.md` 의 Public API compatibility 절이 v1 필드를 frozen 으로 정한다.",
+        "falsify": "`AGENTS.md` 의 Public API compatibility 절 확인"
+      }
+    ],
+    "open_questions": [
+      {
+        "text": "부분 환불을 1회로 제한할지, 누적 합계 검증으로 여러 번 허용할지",
+        "recommendation": "누적 합계 검증으로 여러 번 허용한다. 운영 중 부분 환불이 실제로 나뉘어 들어온다."
+      }
+    ],
+    "target_files": [
+      {
+        "path": "src/pulse_ledger/service.py",
+        "action": "MODIFY",
+        "purpose": "refund() 와 누적 환불 검증 추가"
+      },
+      {
+        "path": "[NEW] tests/test_refund.py",
+        "action": "CREATE [NEW]",
+        "purpose": "부분 환불 3케이스"
+      },
+      {
+        "path": "docs/architecture.md",
+        "action": "MODIFY",
+        "purpose": "Partial reversal 절에 refund 규칙 기록"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Add refund() to the ledger service",
+        "files": [
+          "src/pulse_ledger/service.py"
+        ],
+        "change": "`refund(entries, transfer_id, amount_cents=None) -> list[Entry]` 를 추가한다. `<id>-out`/`<id>-in` 이 없으면 `ValueError(f\"unknown transfer: {transfer_id}\")`. `amount_cents` 가 None 이면 원 금액 전액, 지정하면 그 금액. 이미 환불된 누적액 + 요청액 > 원 금액이면 `ValueError(f\"refund exceeds transfer: {transfer_id}\")`. 성공 시 `<id>-refund-out`(원 출금 계좌, +요청액) 과 `<id>-refund-in`(원 입금 계좌, -요청액) 을 append 한다.",
+        "why": "E1, E2, E3, A1, A2",
+        "verify": "`python -m pytest -q tests/test_refund.py` 가 통과한다."
+      },
+      {
+        "title": "Write the refund tests",
+        "files": [
+          "[NEW] tests/test_refund.py"
+        ],
+        "change": "pytest 3케이스: 10,000원 송금의 3,000원 부분 환불 후 alice -7,000 / bob +7,000, 누적 환불이 원 금액을 넘으면 ValueError, 전액 환불 후 다시 환불하면 ValueError. 기존 테스트와 같은 `sys.path.insert` import 방식을 쓴다.",
+        "why": "완료 기준을 테스트로 고정한다.",
+        "verify": "`python -m pytest -q` 가 12개 테스트로 통과한다."
+      },
+      {
+        "title": "Record the refund rule in the architecture doc",
+        "files": [
+          "docs/architecture.md"
+        ],
+        "change": "Partial reversal 절에 refund 의 append 규칙과 누적 한도 규칙을 2문장으로 추가한다.",
+        "why": "A1, A2 를 다음 사람이 문서로 확인할 수 있게 한다.",
+        "verify": "`git diff --stat docs/architecture.md` 에서 2줄 이상 추가를 확인한다."
+      }
+    ],
+    "done_criteria": [
+      "`python -m pytest -q` 가 exit 0 이고 12개 테스트가 통과한다.",
+      "10,000원 송금의 3,000원 환불 후 balance(alice) == -7000, balance(bob) == 7000 이다.",
+      "누적 환불이 원 금액을 넘는 요청은 ValueError 를 낸다.",
+      "`git status --porcelain` 에 Target Files 외 변경이 없다.",
+      "새 의존성이 추가되지 않는다."
+    ],
+    "guardrails": [
+      "`uv.lock` 직접 수정·`requirements.txt` 손편집은 금지이며 필요하면 도구로 재생성한다."
+    ],
+    "verification_commands": [
+      "python -m unittest discover -s tests -v",
+      "python -m pytest -q"
+    ],
+    "expected_result": [
+      "`python -m pytest -q` 가 exit 0 으로 끝나고 12개 테스트가 보고된다."
+    ],
+    "rollback": "적용 커밋을 revert 하고 `src/pulse_ledger/service.py`, `docs/architecture.md` 만 되돌린다. 데이터 마이그레이션은 없다.",
+    "intent_key": "partial_refund"
+  },
+  "verify_attempts": 1,
+  "findings": []
+}

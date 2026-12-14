@@ -1,0 +1,383 @@
+{
+  "schema": "nightshift.trace/1",
+  "generated_at": "2026-12-14T17:59:18+09:00",
+  "record": {
+    "run_id": "run-20261214-175917-004",
+    "event_id": "evt-2026-12-14-004",
+    "status": "rejected",
+    "started_at": "2026-12-14T17:59:17+09:00",
+    "updated_at": "2026-12-14T17:59:18+09:00",
+    "thread_id": "thread-run-20261214-175917-004",
+    "model_mode": "scripted",
+    "triage": {
+      "action": "act",
+      "code": "actionable_request",
+      "reason": "'응답 스키마' 요청이 구체적이고 저장소에 아직 없어 스펙 작성으로 넘깁니다.",
+      "intent_key": "response_schema",
+      "symbols": [
+        "response_schema"
+      ],
+      "evidence": [],
+      "risk": "low",
+      "matched_phrase": "응답 스키마"
+    },
+    "outcome_summary": "동료가 보낸 스펙 초안을 검토하고 승인을 요청했지만, 사람이 거절해 반영하지 않았습니다. v1 응답 필드 동결 규칙과 충돌합니다.",
+    "next_action": "다음 스프린트에 호환 필드 추가 방식으로 다시 검토합니다.",
+    "question": "",
+    "verification": [
+      {
+        "attempt": 1,
+        "verdict": "PASS",
+        "score": 100,
+        "spec_path": "inbox/draft-response-schema.md",
+        "failures": [],
+        "summary": "0 error / 0 warning"
+      }
+    ],
+    "approval": {
+      "required": true,
+      "actions": [
+        {
+          "name": "apply_spec",
+          "args": {
+            "spec_path": "inbox/draft-response-schema.md"
+          },
+          "description": "Tool execution requires approval\n\nTool: apply_spec\nArgs: {'spec_path': 'inbox/draft-response-schema.md'}"
+        },
+        {
+          "name": "publish_card",
+          "args": {
+            "lane": "",
+            "title": "",
+            "note": "동료 스펙 초안은 형식 검증을 통과했지만 `AGENTS.md:8` 의 v1 응답 필드 동결 규칙과 충돌합니다. 반영 여부는 사람이 결정해야 합니다."
+          },
+          "description": "Tool execution requires approval\n\nTool: publish_card\nArgs: {'lane': '', 'title': '', 'note': '동료 스펙 초안은 형식 검증을 통과했지만 `AGENTS.md:8` 의 v1 응답 필드 동결 규칙과 충돌합니다. 반영 여부는 사람이 결정해야 합니다.'}"
+        },
+        {
+          "name": "prepare_pull_request",
+          "args": {
+            "title": "[nightshift] 응답 스키마 변경 검토 요청 — transfer 응답을 2개 필드로 줄이는 스펙 초안을 보냅니다.",
+            "body": "동료 스펙 초안은 형식 검증을 통과했지만 `AGENTS.md:8` 의 v1 응답 필드 동결 규칙과 충돌합니다. 반영 여부는 사람이 결정해야 합니다."
+          },
+          "description": "Tool execution requires approval\n\nTool: prepare_pull_request\nArgs: {'title': '[nightshift] 응답 스키마 변경 검토 요청 — transfer 응답을 2개 필드로 줄이는 스펙 초안을 보냅니다.', 'body': '동료 스펙 초안은 형식 검증을 통과했지만 `AGENTS.md:8` 의 v1 응답 필드 동결 규칙과 충돌합니다. 반영 여부는 사람이 결정해야 합니다.'}"
+        }
+      ],
+      "decision": "reject",
+      "comment": "v1 응답 스키마는 유지합니다. 호환성이 깨지는 변경은 다음 스프린트에 RFC 로 다시 올려 주세요.",
+      "decided_by": "김동기",
+      "decided_at": "2026-12-14T17:59:18+09:00"
+    },
+    "effects": [],
+    "artifacts": {
+      "attachment:draft-response-schema.md": "runs/run-20261214-175917-004/staging/inbox/draft-response-schema.md"
+    },
+    "timeline": [
+      {
+        "n": 1,
+        "at": "2026-12-14T17:59:17+09:00",
+        "kind": "event",
+        "summary": "이벤트 수신: spec_draft / pulse-ledger / 도착 2026-12-14T13:40:00+09:00 / 응답 스키마 변경 검토 요청 — transfer 응답을 2개 필드로 줄이는 스펙 초안을 보냅니다.",
+        "tool": "",
+        "detail": {}
+      },
+      {
+        "n": 2,
+        "at": "2026-12-14T17:59:17+09:00",
+        "kind": "profile",
+        "summary": "프로필 적용: 김동기 · default.json",
+        "tool": "",
+        "detail": {}
+      },
+      {
+        "n": 3,
+        "at": "2026-12-14T17:59:17+09:00",
+        "kind": "triage",
+        "summary": "act (actionable_request) — '응답 스키마' 요청이 구체적이고 저장소에 아직 없어 스펙 작성으로 넘깁니다.",
+        "tool": "",
+        "detail": {}
+      },
+      {
+        "n": 4,
+        "at": "2026-12-14T17:59:17+09:00",
+        "kind": "staging",
+        "summary": "첨부 스테이징: draft-response-schema.md",
+        "tool": "",
+        "detail": {}
+      },
+      {
+        "n": 5,
+        "at": "2026-12-14T17:59:17+09:00",
+        "kind": "phase",
+        "summary": "LangGraph 실행 0.23s",
+        "tool": "",
+        "detail": {}
+      },
+      {
+        "n": 6,
+        "at": "2026-12-14T17:59:17+09:00",
+        "kind": "prompt",
+        "summary": "이벤트 `evt-2026-12-14-004` (spec_draft) 가 도착했습니다.\n- 저장소: pulse-ledger (대상 경로: <repo>/work/pulse-ledger)\n- 보낸 사람: jihye.park\n- 요청: 응답 스키마 변경 검토 요청 — transfer 응답을 2개 필드로 줄이는 스펙 초안을 보냅니다.\n- payload: {'attachments': [{'path': 'data/inbox/draft-response-schema.md', 'name': 'draft-response-schema.md'}], 'note': 'v1 클라이언트 정리도 같이 하면 좋겠습니다.'}\n- 무개입 게이트 판단: act (actionable_request) — '응답 스키마' 요청이 구체적이고 저장소에 아직 없어 스펙 작성으로 넘깁니다.\n- 위험도: low\n\n지금 할 일: 저장소를 읽고 근거를 모은 뒤, 이 요청을 실행 가능한 스펙으로 만들고 specforge 로 검증하세요. 바깥 반영이 필요하면 승인 도구를 호출하고, 마지막에 finish 로 결론을 남기세요.",
+        "tool": "",
+        "detail": {}
+      },
+      {
+        "n": 7,
+        "at": "2026-12-14T17:59:17+09:00",
+        "kind": "tool_call",
+        "summary": "repo_scan({})",
+        "tool": "repo_scan",
+        "detail": {
+          "args": {}
+        }
+      },
+      {
+        "n": 8,
+        "at": "2026-12-14T17:59:17+09:00",
+        "kind": "tool_result",
+        "summary": "{\"target\": {\"path\": \"<repo>/work/pulse-ledger\", \"name\": \"pulse-ledger\"}, \"identity\": {\"name\": \"pulse-ledger\", \"primary_language\": \"Python\", \"languages\": [{\"name\": \"Python\", \"files\": 7, \"evidence\": [\"requirements.txt\", \"pyproject.toml\", \"7x.py\"]}, {\"name\": \"Markdown\", \"files\": 5, \"evidence\": [\"5x.md\"]}], \"frameworks\": [{\"name\": \"pytest\", \"evidence\": \"pytest\"}], \"package_manager\": \"pip\", \"manifests\": [{\"path\": \"pyproject.toml\", \"kind\": \"python\"}, {\"path\": \"requirements.txt\", \"kind\": \"python\"}], \"runtime\": {\"python\": \">=3.10\"}, \"game_engine\": null,… (+2897 chars)",
+        "tool": "repo_scan",
+        "detail": {
+          "content": "{\"target\": {\"path\": \"<repo>/work/pulse-ledger\", \"name\": \"pulse-ledger\"}, \"identity\": {\"name\": \"pulse-ledger\", \"primary_language\": \"Python\", \"languages\": [{\"name\": \"Python\", \"files\": 7, \"evidence\": [\"requirements.txt\", \"pyproject.toml\", \"7x.py\"]}, {\"name\": \"Markdown\", \"files\": 5, \"evidence\": [\"5x.md\"]}], \"frameworks\": [{\"name\": \"pytest\", \"evidence\": \"pytest\"}], \"package_manager\": \"pip\", \"manifests\": [{\"path\": \"pyproject.toml\", \"kind\": \"python\"}, {\"path\": \"requirements.txt\", \"kind\": \"python\"}], \"runtime\": {\"python\": \">=3.10\"}, \"game_engine\": null, \"entry_points\": [], \"has_tests\": true, \"test_dirs\": [\"tests\"]}, \"docs\": {\"mode\": \"REPO_DOCS\", \"recommended_branch\": \"REPO_DOCS\", \"sources\": [{\"path\": \"AGENTS.md\", \"kind\": \"root-doc\", \"bytes\": 1405, \"headings\": [{\"level\": 1, \"text\": \"Agent rules — pulse-ledger\"}, {\"level\": 2, \"text\": \"Public API compatibility\"}, {\"level\": 2, \"text\": \"Money\"}, {\"level\": 2, \"text\": \"Append-only ledger\"}, {\"level\": 2, \"text\": \"Dependencies and locks\"}, {\"level\": 2, \"text\": \"Tests\"}, {\"level\": 2, \"text\": \"Scope\"}], \"heading_count\": 7}, {\"path\": \"README.md\", \"kind\": \"root-doc\", \"bytes\": 1058, \"headings\": [{\"level\": 1, \"text\": \"pulse-ledger\"}, {\"level\": 2, \"text\": \"Layout\"}, {\"level\": 2, \"text\": \"Run the API adapter locally\"}, {\"level\": 2, \"text\": \"Development\"}], \"heading_count\": 4}, {\"path\": \"docs/architecture.md\", \"kind\": \"doc-dir\", \"bytes\": 1419, \"headings\": [{\"level\": 1, \"text\": \"pulse-ledger architecture\"}, {\"level\": 2, \"text\": \"Entry model\"}, {\"level\": 2, \"text\": \"Reversal model\"}, {\"level\": 2, \"text\": \"What does not exist yet\"}, {\"level\": 2, \"text\": \"API adapter\"}, {\"level\": 2, \"text\": \"Verification\"}], \"heading_count\": 6}], \"source_count\": 3, \"heading_count\": 17, \"agent_instructions\": [\"AGENTS.m… (+1697 chars)"
+        }
+      },
+      {
+        "n": 9,
+        "at": "2026-12-14T17:59:17+09:00",
+        "kind": "tool_call",
+        "summary": "repo_read({\"path\": \"AGENTS.md\"})",
+        "tool": "repo_read",
+        "detail": {
+          "args": {
+            "path": "AGENTS.md"
+          }
+        }
+      },
+      {
+        "n": 10,
+        "at": "2026-12-14T17:59:17+09:00",
+        "kind": "tool_result",
+        "summary": "{\"path\": \"AGENTS.md\", \"total_lines\": 37, \"start\": 1, \"lines\": [\"   1: # Agent rules — pulse-ledger\", \"   2: \", \"   3: These rules are binding for any human or agent change in this repository.\", \"   4: \", \"   5: ## Public API compatibility\", \"   6: \", \"   7: `POST /transfers` returns exactly `transfer_id`, `source`, `destination`, `amount_cents`,\", \"   8: `currency` (and `entry_count`). These v1 fields are frozen: removing, renaming or retyping one is a\", \"   9: breaking change and needs an approved RFC in `docs/rfcs/` first. New fields are additive only and\", \"  10: must be documented in `docs… (+1201 chars)",
+        "tool": "repo_read",
+        "detail": {
+          "content": "{\"path\": \"AGENTS.md\", \"total_lines\": 37, \"start\": 1, \"lines\": [\"   1: # Agent rules — pulse-ledger\", \"   2: \", \"   3: These rules are binding for any human or agent change in this repository.\", \"   4: \", \"   5: ## Public API compatibility\", \"   6: \", \"   7: `POST /transfers` returns exactly `transfer_id`, `source`, `destination`, `amount_cents`,\", \"   8: `currency` (and `entry_count`). These v1 fields are frozen: removing, renaming or retyping one is a\", \"   9: breaking change and needs an approved RFC in `docs/rfcs/` first. New fields are additive only and\", \"  10: must be documented in `docs/architecture.md`.\", \"  11: \", \"  12: `POST /transfers/cancel` and `GET /accounts/{account}/balance` follow the same rule.\", \"  13: \", \"  14: ## Money\", \"  15: \", \"  16: All monetary amounts are integer KRW cents (`amount_cents`). Never introduce floats, `Decimal`\", \"  17: rounding, or a currency conversion in the ledger core.\", \"  18: \", \"  19: ## Append-only ledger\", \"  20: \", \"  21: Entries are immutable. A correction, cancellation or refund appends new entries; it never edits or\", \"  22: deletes an existing entry. `balance()` stays derived, never stored.\", \"  23: \", \"  24: ## Dependencies and locks\", \"  25: \", \"  26: Never hand-edit `requirements.txt` or a lock file. Regenerate the lock with the project tool\", \"  27: (`uv lock`) and commit the regenerated file together with its manifest change.\", \"  28: \", \"  29: ## Tests\", \"  30: \", \"  31: `python -m pytest -q` must stay green. Do not weaken an existing assertion in\", \"  32: `tests/test_service.py` or `tests/test_api.py` to make a change pass; add a new test instead.\", \"  33: \", \"  34: ## Scope\", \"  35: \", \"  36: Do not reformat unrelated code, reorder imports, or rename public functions as part of a feature\", \"  37: change.\"]… (+1 chars)"
+        }
+      },
+      {
+        "n": 11,
+        "at": "2026-12-14T17:59:17+09:00",
+        "kind": "tool_call",
+        "summary": "verify_spec({\"spec_path\": \"inbox/draft-response-schema.md\"})",
+        "tool": "verify_spec",
+        "detail": {
+          "args": {
+            "spec_path": "inbox/draft-response-schema.md"
+          }
+        }
+      },
+      {
+        "n": 12,
+        "at": "2026-12-14T17:59:17+09:00",
+        "kind": "tool_result",
+        "summary": "{\"attempt\": 1, \"verdict\": \"PASS\", \"score\": 100, \"error_count\": 0, \"warning_count\": 0, \"failures\": [], \"missing_paths\": [], \"budget_left\": 2}",
+        "tool": "verify_spec",
+        "detail": {
+          "content": "{\"attempt\": 1, \"verdict\": \"PASS\", \"score\": 100, \"error_count\": 0, \"warning_count\": 0, \"failures\": [], \"missing_paths\": [], \"budget_left\": 2}"
+        }
+      },
+      {
+        "n": 13,
+        "at": "2026-12-14T17:59:17+09:00",
+        "kind": "tool_call",
+        "summary": "apply_spec({\"spec_path\": \"inbox/draft-response-schema.md\"})",
+        "tool": "apply_spec",
+        "detail": {
+          "args": {
+            "spec_path": "inbox/draft-response-schema.md"
+          }
+        }
+      },
+      {
+        "n": 14,
+        "at": "2026-12-14T17:59:17+09:00",
+        "kind": "tool_call",
+        "summary": "publish_card({\"lane\": \"\", \"title\": \"\", \"note\": \"동료 스펙 초안은 형식 검증을 통과했지만 `AGENTS.md:8` 의 v1 응답 필드 동결 규칙과 충돌합니다. 반영 여부는 사람이 결정해야 합니다.\"})",
+        "tool": "publish_card",
+        "detail": {
+          "args": {
+            "lane": "",
+            "title": "",
+            "note": "동료 스펙 초안은 형식 검증을 통과했지만 `AGENTS.md:8` 의 v1 응답 필드 동결 규칙과 충돌합니다. 반영 여부는 사람이 결정해야 합니다."
+          }
+        }
+      },
+      {
+        "n": 15,
+        "at": "2026-12-14T17:59:17+09:00",
+        "kind": "tool_call",
+        "summary": "prepare_pull_request({\"title\": \"[nightshift] 응답 스키마 변경 검토 요청 — transfer 응답을 2개 필드로 줄이는 스펙 초안을 보냅니다.\", \"body\": \"동료 스펙 초안은 형식 검증을 통과했지만 `AGENTS.md:8` 의 v1 응답 필드 동결 규칙과 충돌합니다. 반영 여부는 사람이 결정해야 합니다.\"})",
+        "tool": "prepare_pull_request",
+        "detail": {
+          "args": {
+            "title": "[nightshift] 응답 스키마 변경 검토 요청 — transfer 응답을 2개 필드로 줄이는 스펙 초안을 보냅니다.",
+            "body": "동료 스펙 초안은 형식 검증을 통과했지만 `AGENTS.md:8` 의 v1 응답 필드 동결 규칙과 충돌합니다. 반영 여부는 사람이 결정해야 합니다."
+          }
+        }
+      },
+      {
+        "n": 16,
+        "at": "2026-12-14T17:59:17+09:00",
+        "kind": "interrupt",
+        "summary": "사람 승인 대기: apply_spec, publish_card, prepare_pull_request",
+        "tool": "",
+        "detail": {
+          "actions": [
+            {
+              "name": "apply_spec",
+              "args": {
+                "spec_path": "inbox/draft-response-schema.md"
+              },
+              "description": "Tool execution requires approval\n\nTool: apply_spec\nArgs: {'spec_path': 'inbox/draft-response-schema.md'}"
+            },
+            {
+              "name": "publish_card",
+              "args": {
+                "lane": "",
+                "title": "",
+                "note": "동료 스펙 초안은 형식 검증을 통과했지만 `AGENTS.md:8` 의 v1 응답 필드 동결 규칙과 충돌합니다. 반영 여부는 사람이 결정해야 합니다."
+              },
+              "description": "Tool execution requires approval\n\nTool: publish_card\nArgs: {'lane': '', 'title': '', 'note': '동료 스펙 초안은 형식 검증을 통과했지만 `AGENTS.md:8` 의 v1 응답 필드 동결 규칙과 충돌합니다. 반영 여부는 사람이 결정해야 합니다.'}"
+            },
+            {
+              "name": "prepare_pull_request",
+              "args": {
+                "title": "[nightshift] 응답 스키마 변경 검토 요청 — transfer 응답을 2개 필드로 줄이는 스펙 초안을 보냅니다.",
+                "body": "동료 스펙 초안은 형식 검증을 통과했지만 `AGENTS.md:8` 의 v1 응답 필드 동결 규칙과 충돌합니다. 반영 여부는 사람이 결정해야 합니다."
+              },
+              "description": "Tool execution requires approval\n\nTool: prepare_pull_request\nArgs: {'title': '[nightshift] 응답 스키마 변경 검토 요청 — transfer 응답을 2개 필드로 줄이는 스펙 초안을 보냅니다.', 'body': '동료 스펙 초안은 형식 검증을 통과했지만 `AGENTS.md:8` 의 v1 응답 필드 동결 규칙과 충돌합니다. 반영 여부는 사람이 결정해야 합니다.'}"
+            }
+          ]
+        }
+      },
+      {
+        "n": 17,
+        "at": "2026-12-14T17:59:18+09:00",
+        "kind": "decision",
+        "summary": "사람 결정: reject — v1 응답 스키마는 유지합니다. 호환성이 깨지는 변경은 다음 스프린트에 RFC 로 다시 올려 주세요.",
+        "tool": "",
+        "detail": {}
+      },
+      {
+        "n": 18,
+        "at": "2026-12-14T17:59:18+09:00",
+        "kind": "phase",
+        "summary": "LangGraph 실행 0.13s",
+        "tool": "",
+        "detail": {}
+      },
+      {
+        "n": 19,
+        "at": "2026-12-14T17:59:18+09:00",
+        "kind": "tool_result",
+        "summary": "User rejected the tool call for `apply_spec` with reason: v1 응답 스키마는 유지합니다. 호환성이 깨지는 변경은 다음 스프린트에 RFC 로 다시 올려 주세요.",
+        "tool": "apply_spec",
+        "detail": {
+          "content": "User rejected the tool call for `apply_spec` with reason: v1 응답 스키마는 유지합니다. 호환성이 깨지는 변경은 다음 스프린트에 RFC 로 다시 올려 주세요."
+        }
+      },
+      {
+        "n": 20,
+        "at": "2026-12-14T17:59:18+09:00",
+        "kind": "tool_result",
+        "summary": "User rejected the tool call for `publish_card` with reason: v1 응답 스키마는 유지합니다. 호환성이 깨지는 변경은 다음 스프린트에 RFC 로 다시 올려 주세요.",
+        "tool": "publish_card",
+        "detail": {
+          "content": "User rejected the tool call for `publish_card` with reason: v1 응답 스키마는 유지합니다. 호환성이 깨지는 변경은 다음 스프린트에 RFC 로 다시 올려 주세요."
+        }
+      },
+      {
+        "n": 21,
+        "at": "2026-12-14T17:59:18+09:00",
+        "kind": "tool_result",
+        "summary": "User rejected the tool call for `prepare_pull_request` with reason: v1 응답 스키마는 유지합니다. 호환성이 깨지는 변경은 다음 스프린트에 RFC 로 다시 올려 주세요.",
+        "tool": "prepare_pull_request",
+        "detail": {
+          "content": "User rejected the tool call for `prepare_pull_request` with reason: v1 응답 스키마는 유지합니다. 호환성이 깨지는 변경은 다음 스프린트에 RFC 로 다시 올려 주세요."
+        }
+      },
+      {
+        "n": 22,
+        "at": "2026-12-14T17:59:18+09:00",
+        "kind": "tool_call",
+        "summary": "finish({\"outcome\": \"escalated\", \"summary\": \"동료가 보낸 스펙 초안을 검토하고 승인을 요청했지만, 사람이 거절해 반영하지 않았습니다. v1 응답 필드 동결 규칙과 충돌합니다.\", \"next_action\": \"다음 스프린트에 호환 필드 추가 방식으로 다시 검토합니다.\"})",
+        "tool": "finish",
+        "detail": {
+          "args": {
+            "outcome": "escalated",
+            "summary": "동료가 보낸 스펙 초안을 검토하고 승인을 요청했지만, 사람이 거절해 반영하지 않았습니다. v1 응답 필드 동결 규칙과 충돌합니다.",
+            "next_action": "다음 스프린트에 호환 필드 추가 방식으로 다시 검토합니다."
+          }
+        }
+      },
+      {
+        "n": 23,
+        "at": "2026-12-14T17:59:18+09:00",
+        "kind": "tool_result",
+        "summary": "{\"ok\": true, \"outcome\": \"escalated\"}",
+        "tool": "finish",
+        "detail": {
+          "content": "{\"ok\": true, \"outcome\": \"escalated\"}"
+        }
+      },
+      {
+        "n": 24,
+        "at": "2026-12-14T17:59:18+09:00",
+        "kind": "model_message",
+        "summary": "실행을 마쳤습니다. 결과는 trace 와 보드에서 확인하세요.",
+        "tool": "",
+        "detail": {}
+      },
+      {
+        "n": 25,
+        "at": "2026-12-14T17:59:18+09:00",
+        "kind": "memory",
+        "summary": "거절 이력을 기억: '응답 스키마' 유형은 같은 이유가 바뀌기 전까지 다시 준비하지 않습니다.",
+        "tool": "",
+        "detail": {
+          "intent_key": "response_schema",
+          "reason": "v1 응답 스키마는 유지합니다. 호환성이 깨지는 변경은 다음 스프린트에 RFC 로 다시 올려 주세요."
+        }
+      }
+    ]
+  },
+  "event": {
+    "id": "evt-2026-12-14-004",
+    "type": "spec_draft",
+    "repo": "pulse-ledger",
+    "received_at": "2026-12-14T13:40:00+09:00",
+    "request": "응답 스키마 변경 검토 요청 — transfer 응답을 2개 필드로 줄이는 스펙 초안을 보냅니다.",
+    "actor": "jihye.park",
+    "source": "agent-hub:handoff",
+    "payload": {
+      "attachments": [
+        {
+          "path": "data/inbox/draft-response-schema.md",
+          "name": "draft-response-schema.md"
+        }
+      ],
+      "note": "v1 클라이언트 정리도 같이 하면 좋겠습니다."
+    },
+    "fingerprint": "348e111a374bfe51"
+  },
+  "settings": {
+    "project_root": "<project>",
+    "repo_path": "<repo>/work/pulse-ledger",
+    "events": "<project>/data/events/demo.jsonl",
+    "profile": "<project>/data/profile/default.json",
+    "specforge_scripts": "<specforge>/skills/specforge/scripts",
+    "model": "scripted",
+    "max_verify_attempts": 3
+  },
+  "plan": {},
+  "verify_attempts": 1,
+  "findings": []
+}

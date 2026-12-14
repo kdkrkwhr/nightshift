@@ -1,0 +1,104 @@
+{
+  "schema": "nightshift.trace/1",
+  "generated_at": "2026-12-14T17:59:22+09:00",
+  "record": {
+    "run_id": "run-20261214-175922-009",
+    "event_id": "evt-2026-12-15-009",
+    "status": "held",
+    "started_at": "2026-12-14T17:59:22+09:00",
+    "updated_at": "2026-12-14T17:59:22+09:00",
+    "thread_id": "thread-run-20261214-175922-009",
+    "model_mode": "scripted",
+    "triage": {
+      "action": "hold",
+      "code": "previously_rejected",
+      "reason": "'응답 스키마' 유형은 사용자가 2026-12-14 에 거절한 기록이 있습니다 (run run-20261214-175917-004): \"v1 응답 스키마는 유지합니다. 호환성이 깨지는 변경은 다음 스프린트에 RFC 로 다시 올려 주세요.\". 같은 이유가 바뀌었다는 근거가 없어 새 스펙을 만들지 않고 확인을 요청합니다.",
+      "intent_key": "response_schema",
+      "symbols": [
+        "response_schema"
+      ],
+      "evidence": [],
+      "risk": "low",
+      "matched_phrase": "응답 스키마"
+    },
+    "outcome_summary": "'응답 스키마' 유형은 사용자가 2026-12-14 에 거절한 기록이 있습니다 (run run-20261214-175917-004): \"v1 응답 스키마는 유지합니다. 호환성이 깨지는 변경은 다음 스프린트에 RFC 로 다시 올려 주세요.\". 같은 이유가 바뀌었다는 근거가 없어 새 스펙을 만들지 않고 확인을 요청합니다.",
+    "next_action": "",
+    "question": "지난번 거절한 유형입니다. 거절 사유가 바뀌었다면 그 근거(예: RFC 번호, 바뀐 요구)를 알려 주세요. 근거가 있으면 바로 스펙을 다시 준비합니다.",
+    "verification": [],
+    "approval": {
+      "required": false,
+      "actions": [],
+      "decision": "",
+      "comment": "",
+      "decided_by": "",
+      "decided_at": ""
+    },
+    "effects": [],
+    "artifacts": {
+      "question": "runs/run-20261214-175922-009/question.md"
+    },
+    "timeline": [
+      {
+        "n": 1,
+        "at": "2026-12-14T17:59:22+09:00",
+        "kind": "event",
+        "summary": "이벤트 수신: issue_opened / pulse-ledger / 도착 2026-12-15T09:20:00+09:00 / 응답 스키마 정리 작업 다시 올립니다. v1 필드 일부를 빼는 방향으로 스펙을 준비해 주세요.",
+        "tool": "",
+        "detail": {}
+      },
+      {
+        "n": 2,
+        "at": "2026-12-14T17:59:22+09:00",
+        "kind": "profile",
+        "summary": "프로필 적용: 김동기 · default.json",
+        "tool": "",
+        "detail": {}
+      },
+      {
+        "n": 3,
+        "at": "2026-12-14T17:59:22+09:00",
+        "kind": "triage",
+        "summary": "hold (previously_rejected) — '응답 스키마' 유형은 사용자가 2026-12-14 에 거절한 기록이 있습니다 (run run-20261214-175917-004): \"v1 응답 스키마는 유지합니다. 호환성이 깨지는 변경은 다음 스프린트에 RFC 로 다시 올려 주세요.\". 같은 이유가 바뀌었다는 근거가 없어 새 스펙을 만들지 않고 확인을 요청합니다.",
+        "tool": "",
+        "detail": {}
+      },
+      {
+        "n": 4,
+        "at": "2026-12-14T17:59:22+09:00",
+        "kind": "hold",
+        "summary": "모델 호출 없이 보류: previously_rejected",
+        "tool": "",
+        "detail": {}
+      }
+    ]
+  },
+  "event": {
+    "id": "evt-2026-12-15-009",
+    "type": "issue_opened",
+    "repo": "pulse-ledger",
+    "received_at": "2026-12-15T09:20:00+09:00",
+    "request": "응답 스키마 정리 작업 다시 올립니다. v1 필드 일부를 빼는 방향으로 스펙을 준비해 주세요.",
+    "actor": "minsoo.kang",
+    "source": "github:webhook",
+    "payload": {
+      "issue_number": 188,
+      "title": "[ledger] 응답 스키마 정리(2차)",
+      "labels": [
+        "api"
+      ]
+    },
+    "fingerprint": "63a832d45a0b529e"
+  },
+  "settings": {
+    "project_root": "<project>",
+    "repo_path": "<repo>/work/pulse-ledger",
+    "events": "<project>/data/events/demo.jsonl",
+    "profile": "<project>/data/profile/default.json",
+    "specforge_scripts": "<specforge>/skills/specforge/scripts",
+    "model": "scripted",
+    "max_verify_attempts": 3
+  },
+  "plan": {},
+  "verify_attempts": 0,
+  "findings": []
+}

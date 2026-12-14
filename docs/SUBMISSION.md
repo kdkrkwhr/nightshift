@@ -20,7 +20,7 @@ AIFactory 제출 폼은 파일 1개 업로드(+비공개 메모 500자)만 받�
 | 원본(수정 가능) | [`docs/DESIGN.md`](DESIGN.md) |
 | 작품명·팀명 표기 | README 첫머리, 이 문서, PDF 1쪽 머리글/각 페이지 꼬리글 |
 | 해결하는 문제 (§1) · 사용 전후 (§2 "하루") | `docs/DESIGN.md` §1, §2 |
-| 아키텍처 그림 | `docs/DESIGN.md` §3 (그림 1, `docs/assets/architecture.png`) |
+| 아키텍처 그림 | `docs/DESIGN.md` §3 (그림 1, `docs/assets/architecture-detailed.png`) |
 
 ## 2. 3분 이내 영상 — 사용자와 문제 → 정상 작동 → 중복·정정·거절 중 한 장면 → 결과
 

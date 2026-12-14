@@ -47,9 +47,11 @@
 
 ## 3. 아키텍처
 
-![Nightshift 아키텍처](assets/architecture.png)
+![Nightshift 상세 아키텍처](assets/architecture-detailed.png)
 
 *그림 1. 이벤트가 게이트를 지나 Deep Agent 로 들어가고, 읽기 도구로 근거를 모아 SpecForge 검증을 통과한 스펙을 만든 뒤 승인 게이트에서 멈춥니다. 승인 전에는 실행별 샌드박스(staging) 밖이 열리지 않습니다.*
+
+README 맨 위의 `assets/architecture.png` 는 같은 구조를 네 단계(`Event` → `Triage gate` → `Deep Agent` → `Human approval`)와 `Trace` 하나로 줄인 요약 판이고, 이 문서의 그림은 도구·게이트 판정·승인 배치까지 담은 상세 판입니다.
 
 
 핵심은 **경계가 코드 구조에 새겨져 있다**는 점이다. 모델은 저장소를 읽을 수 있지만 쓸 수 없고,

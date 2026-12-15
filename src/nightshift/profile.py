@@ -55,6 +55,16 @@ def pref(profile: dict[str, Any], key: str, default: Any = None) -> Any:
     return (profile.get("preferences") or {}).get(key, default)
 
 
+def handle_key(value: Any) -> str:
+    """비교용 핸들 표기: `@KimDongGi ` → `kimdonggi`."""
+    return str(value or "").strip().lstrip("@").strip().lower()
+
+
+def my_handle(profile: dict[str, Any]) -> str:
+    """내 핸들(비교용). 비어 있으면 본인 타겟팅 필터를 켜지 않는다."""
+    return handle_key((profile.get("user") or {}).get("handle", ""))
+
+
 def _parse_clock(value: str) -> time:
     hour, minute = value.split(":")
     return time(int(hour), int(minute))

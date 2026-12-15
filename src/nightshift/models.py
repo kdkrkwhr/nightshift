@@ -103,6 +103,7 @@ class TriageResult:
     evidence: list[Evidence] = field(default_factory=list)
     risk: str = "low"
     matched_phrase: str = ""
+    targeted: str = ""
 
     def to_dict(self) -> dict[str, Any]:
         data = asdict(self)
@@ -120,6 +121,7 @@ class TriageResult:
             evidence=[Evidence(**item) for item in data.get("evidence", [])],
             risk=data.get("risk", "low"),
             matched_phrase=data.get("matched_phrase", ""),
+            targeted=data.get("targeted", ""),
         )
 
 

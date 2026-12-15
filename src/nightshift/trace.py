@@ -43,6 +43,8 @@ def render_markdown(trace: dict[str, Any], record: RunRecord, event: dict[str, A
 
     section("무개입 게이트 (triage)")
     lines.append(f"- 판단: **{triage.action}** (`{triage.code}`)")
+    if triage.targeted:
+        lines.append(f"- 대상: 나에게 걸린 이벤트 (`{triage.targeted}`)")
     lines.append(f"- 근거: {triage.reason}")
     if triage.evidence:
         lines.append("- 저장소 증거: " + ", ".join(item.cite() for item in triage.evidence))

@@ -3,8 +3,13 @@
 from __future__ import annotations
 
 from nightshift.models import Event, TriageResult
+from nightshift.profile import load_profile, my_handle
 from nightshift.state import Ledger
-from nightshift.triage import load_intents, match_intent, triage
+from nightshift.triage import load_intents, match_intent, targeting, triage
+
+
+def _profile(handle: str = "@kdkrkwhr") -> dict:
+    return {"user": {"name": "김동기", "handle": handle}}
 
 
 def _event(**overrides) -> Event:
@@ -27,6 +32,102 @@ def test_actionable_request_goes_to_the_agent(workspace):
     assert result.action == "act"
     assert result.code == "actionable_request"
     assert result.intent_key == "partial_refund"
+
+
+# --------------------------------------------------------------- 본인 타겟팅 필터
+def test_issue_assigned_to_me_passes(workspace):
+    settings = workspace["settings"]
+    ledger = Ledger(settings.ledger_path)
+    event = _event(payload={"issue_number": 1, "assignees": ["@kdkrkwhr"]})
+    result = triage(event, workspace["repo"], ledger, load_intents(settings.intents_path), _profile())
+    assert result.action == "act"
+    assert result.code == "actionable_request"
+    assert result.targeted == "assignee"
+
+
+def test_assignee_object_and_handle_spelling_are_normalized(workspace):
+    settings = workspace["settings"]
+    ledger = Ledger(settings.ledger_path)
+    event = _event(payload={"issue_number": 1, "assignee": {"login": "KDKRKWHR"}})
+    result = triage(event, workspace["repo"], ledger, load_intents(settings.intents_path), _profile())
+    assert result.action == "act"
+    assert result.targeted == "assignee"
+
+
+def test_mention_in_request_passes(workspace):
+    settings = workspace["settings"]
+    ledger = Ledger(settings.ledger_path)
+    event = _event(request="@kdkrkwhr 부분 환불 기능이 필요합니다.")
+    result = triage(event, workspace["repo"], ledger, load_intents(settings.intents_path), _profile())
+    assert result.action == "act"
+    assert result.targeted == "mention"
+
+
+def test_mention_followed_by_korean_text_passes(workspace):
+    settings = workspace["settings"]
+    ledger = Ledger(settings.ledger_path)
+    event = _event(request="@kdkrkwhr님 부분 환불 기능이 필요합니다.")
+    result = triage(event, workspace["repo"], ledger, load_intents(settings.intents_path), _profile())
+    assert result.action == "act"
+    assert result.targeted == "mention"
+
+
+def test_mention_in_payload_passes(workspace):
+    settings = workspace["settings"]
+    ledger = Ledger(settings.ledger_path)
+    event = _event(payload={"issue_number": 1, "mentions": ["KimDongGi"]})
+    profile = _profile("@kimdonggi")
+    result = triage(event, workspace["repo"], ledger, load_intents(settings.intents_path), profile)
+    assert result.action == "act"
+    assert result.targeted == "mention"
+
+
+def test_issue_assigned_to_someone_else_is_silent_without_a_model_call(workspace):
+    settings = workspace["settings"]
+    ledger = Ledger(settings.ledger_path)
+    event = _event(payload={"issue_number": 1, "assignees": ["jihye.park", "minsoo.kang"]})
+    result = triage(event, workspace["repo"], ledger, load_intents(settings.intents_path), _profile())
+    assert result.action == "silence"
+    assert result.code == "not_targeted_to_me"
+    assert "kdkrkwhr" in result.reason
+    assert result.intent_key == ""
+
+
+def test_unassigned_request_is_silent_even_when_actionable(workspace):
+    settings = workspace["settings"]
+    ledger = Ledger(settings.ledger_path)
+    result = triage(
+        _event(), workspace["repo"], ledger, load_intents(settings.intents_path), _profile()
+    )
+    assert result.action == "silence"
+    assert result.code == "not_targeted_to_me"
+
+
+def test_a_longer_handle_is_not_my_mention(workspace):
+    settings = workspace["settings"]
+    ledger = Ledger(settings.ledger_path)
+    event = _event(request="@kdkrkwhr2 부분 환불 기능이 필요합니다.")
+    result = triage(event, workspace["repo"], ledger, load_intents(settings.intents_path), _profile())
+    assert result.action == "silence"
+    assert result.code == "not_targeted_to_me"
+
+
+def test_filter_stays_off_when_no_handle_is_configured(workspace):
+    """핸들을 비우면 예전처럼 모든 이벤트를 판단한다(라이브러리로 쓸 때의 기본값)."""
+    settings = workspace["settings"]
+    ledger = Ledger(settings.ledger_path)
+    event = _event(payload={"issue_number": 1, "assignees": ["jihye.park"]})
+    result = triage(event, workspace["repo"], ledger, load_intents(settings.intents_path))
+    assert result.action == "act"
+    assert result.targeted == ""
+
+
+def test_every_demo_event_is_addressed_to_the_profile_handle(workspace):
+    profile = load_profile(workspace["settings"].profile_path)
+    handle = my_handle(profile)
+    assert handle == "kdkrkwhr"
+    missed = [event.id for event in workspace["events"].values() if not targeting(event, handle)]
+    assert missed == []
 
 
 def test_capability_already_present_is_silent(workspace):

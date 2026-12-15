@@ -66,6 +66,8 @@ def _create_runtime(settings: Settings, event: Event) -> RunRuntime:
     user = profile.get("user", {}).get("name", "사용자")
     runtime.log("event", f"이벤트 수신: {event.type} / {event.repo} / 도착 {event.received_at} / {event.request[:100]}")
     runtime.log("profile", f"프로필 적용: {user} · {settings.profile_path.name}")
+    if verdict.targeted:
+        runtime.log("targeting", f"나에게 걸린 이벤트입니다 (근거: {verdict.targeted})")
     runtime.log("triage", f"{verdict.action} ({verdict.code}) — {verdict.reason}")
     return runtime
 

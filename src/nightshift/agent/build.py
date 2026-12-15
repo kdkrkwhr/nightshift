@@ -65,6 +65,7 @@ def build_prompt(runtime: RunRuntime) -> str:
         f"이벤트 `{event.id}` ({event.type}) 가 도착했습니다.",
         f"- 저장소: {event.repo} (대상 경로: {runtime.settings.repo_path})",
         f"- 보낸 사람: {event.actor or '알 수 없음'}",
+        f"- 나에게 걸린 경위: {triage.targeted or '본인 타겟팅 필터 꺼짐'}",
         f"- 요청: {event.request or '(요청 본문 없음)'}",
     ]
     if event.payload:

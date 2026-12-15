@@ -20,7 +20,7 @@ def _event(**overrides) -> Event:
         "repo": "pulse-ledger",
         "received_at": "2026-12-14T10:00:00+09:00",
         "request": "부분 환불 기능이 필요합니다.",
-        "payload": {"issue_number": 900},
+        "payload": {"issue_number": 900, "assignees": ["kdkrkwhr"]},
     }
     base.update(overrides)
     return Event.from_dict(base)
@@ -52,7 +52,7 @@ def test_quiet_hours_can_be_turned_off_by_profile(workspace):
     compact = dataclasses.replace(settings, profile_path=workspace["root"] / "data" / "profile" / "compact.json")
     ledger = Ledger(settings.ledger_path)
     profile = load_profile(compact.profile_path)
-    event = _event(received_at="2026-12-14T23:10:00+09:00", payload={"issue_number": 901})
+    event = _event(received_at="2026-12-14T23:10:00+09:00", payload={"issue_number": 901, "assignees": ["kdkrkwhr"]})
     result = triage(event, workspace["repo"], ledger, load_intents(settings.intents_path), profile)
     assert result.action == "act"
 
@@ -67,7 +67,7 @@ def test_rejection_is_remembered_and_changes_later_behavior(workspace):
         run_id="run-past",
         event_id="evt-past",
     )
-    event = _event(request="응답 스키마 정리 다시 올립니다.", payload={"issue_number": 902})
+    event = _event(request="응답 스키마 정리 다시 올립니다.", payload={"issue_number": 902, "assignees": ["kdkrkwhr"]})
     result = triage(event, workspace["repo"], ledger, load_intents(settings.intents_path), profile)
     assert result.action == "hold"
     assert result.code == "previously_rejected"

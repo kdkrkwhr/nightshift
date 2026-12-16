@@ -59,7 +59,7 @@ git clone --depth 1 https://github.com/kdkrkwhr/specforge.git refs/specforge   #
 bash scripts/demo.sh                                                           # 9개 이벤트 전체 재생
 ```
 
-데모는 대상 저장소 `work/pulse-ledger` 를 만들고 9개 이벤트를 재생합니다. 9개 모두 김동기 님에게 할당되거나 멘션된 이벤트이고, 승인과 거절은 `run` 프로세스가 끝난 뒤 `approve`·`reject` 를 따로 실행해 이어 붙이므로 사람이 개입하는 지점이 그대로 드러납니다. 테스트는 `python -m pytest -q` 로 44개가 돕니다.
+데모는 대상 저장소 `work/pulse-ledger` 를 만들고 9개 이벤트를 재생합니다. 9개 모두 김동기 님에게 할당되거나 멘션된 이벤트이고, 승인과 거절은 `run` 프로세스가 끝난 뒤 `approve`·`reject` 를 따로 실행해 이어 붙이므로 사람이 개입하는 지점이 그대로 드러납니다. 테스트는 `python -m pytest -q` 로 54개가 돕니다.
 
 판단 주체만 실제 모델로 바꾸려면 환경변수를 줍니다. 도구, 검증기, 승인 게이트, trace 는 그대로입니다.
 
@@ -90,6 +90,23 @@ decision      approve → 스펙 v2 적용 · 카드 NS-002 · PR 초안(dry_run
 이벤트 002 는 모델 호출 없이 침묵했습니다(`work/pulse-ledger/src/pulse_ledger/service.py:52`). 9건 전체는
 [`docs/TRACES.md`](docs/TRACES.md) 와 [`docs/traces/`](docs/traces/README.md) 에 있습니다.
 
+### 실제 모델로 돌린 기록
+
+`scripts/run_openai_eval.py` 는 같은 10건(데모 9건 + 내게 할당되지 않은 남의 이슈 1건)을 OpenAI 실모델로 돌려
+판정 정확도·토큰·비용·응답 시간을 비교하고, `docs/traces/openai-eval/` 에 JSONL·마크다운 trace 를 남깁니다.
+
+```bash
+python scripts/run_openai_eval.py --dry-run                                      # 키 없이 포맷 검증
+python scripts/run_openai_eval.py --live --repeat 3                              # 판정 비교
+export NIGHTSHIFT_RECURSION_LIMIT=30                                             # 선택: 스텝 상한
+python scripts/run_openai_eval.py --live --mode agent --models openai:gpt-4o-mini
+```
+
+2026-12-16 측정에서 판정을 모델에 그대로 맡기면 케이스 과반 기준 gpt-4o 7/10, gpt-4o-mini 5/10 이었고,
+같은 10건을 결정적 게이트로 돌리면 10/10 입니다. 파이프라인 전체를 실모델로 돌린 실행에서는 두 모델 모두 10건 중 5건을
+게이트가 모델 호출 없이(토큰 0) 끝냈고, 스펙 작성·SpecForge 검증·승인 게이트는 gpt-4o 7/10, gpt-4o-mini 6/10 에서 그대로 동작했습니다.
+케이스별 표와 해석은 [`docs/OPENAI_EVAL.md`](docs/OPENAI_EVAL.md) 에 있습니다.
+
 ## Project layout
 
 ```text
@@ -101,7 +118,7 @@ src/nightshift/
   runner.py                          targeting → triage → 그래프 실행 → interrupt → 승인 resume → trace
 data/, examples/, scripts/           예제 이벤트·프로필, 데모 대상 저장소, 데모 재생 스크립트
 docs/                                DESIGN.md · SUBMISSION.md · DEMO_SCRIPT.md · traces/ · samples/
-tests/                               44개 테스트
+tests/                               54개 테스트
 ```
 
 ## Safety & limits

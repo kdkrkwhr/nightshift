@@ -10,4 +10,4 @@ pytest>=8.0
 
 # 실제 LLM 으로 실행할 때 하나를 고르세요.
 # langchain-anthropic>=1.0
-# langchain-openai>=1.0
+# langchain-openai>=1.0   (scripts/run_openai_eval.py 도 이 패키지를 씁니다)

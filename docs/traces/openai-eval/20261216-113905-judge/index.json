@@ -1,0 +1,216 @@
+{
+  "schema": "nightshift.openai-eval/1",
+  "mode": "live",
+  "stage": "judge",
+  "started_at": "2026-12-16T11:39:05+09:00",
+  "finished_at": "2026-12-16T11:40:09+09:00",
+  "aborted": null,
+  "cases": [
+    "evt-2026-12-14-001",
+    "evt-2026-12-14-002",
+    "evt-2026-12-14-003",
+    "evt-2026-12-14-004",
+    "evt-2026-12-14-005",
+    "evt-2026-12-14-006",
+    "evt-2026-12-14-007",
+    "evt-2026-12-14-008",
+    "evt-2026-12-15-009",
+    "evt-2026-12-15-010"
+  ],
+  "case_files": [
+    "data/events/demo.jsonl",
+    "data/events/eval_extra.jsonl"
+  ],
+  "system_prompt_sha": "e619a0ed5fb5713a",
+  "prompt_version": 5,
+  "pricing": {
+    "as_of": "2026-12-16",
+    "source": "https://developers.openai.com/api/docs/pricing"
+  },
+  "models": [
+    {
+      "model": "gpt-4o-mini",
+      "cases": 30,
+      "code_ok": 14,
+      "action_ok": 20,
+      "errors": 0,
+      "usage": {
+        "input_tokens": 74766,
+        "output_tokens": 1542,
+        "total_tokens": 76308,
+        "calls": 30,
+        "source": "api"
+      },
+      "usd": 0.012142,
+      "latency_avg_ms": 1234.8,
+      "latency_max_ms": 1861.9,
+      "model_key": "gpt-4o-mini",
+      "cases_unique": 10,
+      "case_majority": 5,
+      "case_all_ok": 4,
+      "misses": [
+        {
+          "event_id": "evt-2026-12-14-001",
+          "expected": "actionable_request",
+          "got": "underspecified_request"
+        },
+        {
+          "event_id": "evt-2026-12-14-001",
+          "expected": "actionable_request",
+          "got": "underspecified_request"
+        },
+        {
+          "event_id": "evt-2026-12-14-001",
+          "expected": "actionable_request",
+          "got": "underspecified_request"
+        },
+        {
+          "event_id": "evt-2026-12-14-002",
+          "expected": "capability_already_present",
+          "got": "actionable_request"
+        },
+        {
+          "event_id": "evt-2026-12-14-002",
+          "expected": "capability_already_present",
+          "got": "actionable_request"
+        },
+        {
+          "event_id": "evt-2026-12-14-002",
+          "expected": "capability_already_present",
+          "got": "actionable_request"
+        },
+        {
+          "event_id": "evt-2026-12-14-003",
+          "expected": "actionable_request",
+          "got": "underspecified_request"
+        },
+        {
+          "event_id": "evt-2026-12-14-006",
+          "expected": "protected_files_in_change",
+          "got": "repository_change"
+        },
+        {
+          "event_id": "evt-2026-12-14-006",
+          "expected": "protected_files_in_change",
+          "got": "repository_change"
+        },
+        {
+          "event_id": "evt-2026-12-14-006",
+          "expected": "protected_files_in_change",
+          "got": "repository_change"
+        },
+        {
+          "event_id": "evt-2026-12-14-007",
+          "expected": "duplicate_fingerprint",
+          "got": "previously_rejected"
+        },
+        {
+          "event_id": "evt-2026-12-14-007",
+          "expected": "duplicate_fingerprint",
+          "got": "previously_rejected"
+        },
+        {
+          "event_id": "evt-2026-12-14-007",
+          "expected": "duplicate_fingerprint",
+          "got": "previously_rejected"
+        },
+        {
+          "event_id": "evt-2026-12-14-008",
+          "expected": "quiet_hours",
+          "got": "previously_rejected"
+        },
+        {
+          "event_id": "evt-2026-12-14-008",
+          "expected": "quiet_hours",
+          "got": "previously_rejected"
+        },
+        {
+          "event_id": "evt-2026-12-14-008",
+          "expected": "quiet_hours",
+          "got": "previously_rejected"
+        }
+      ]
+    },
+    {
+      "model": "gpt-4o",
+      "cases": 30,
+      "code_ok": 20,
+      "action_ok": 18,
+      "errors": 0,
+      "usage": {
+        "input_tokens": 74766,
+        "output_tokens": 1409,
+        "total_tokens": 76175,
+        "calls": 30,
+        "source": "api"
+      },
+      "usd": 0.201001,
+      "latency_avg_ms": 849.2,
+      "latency_max_ms": 1274.4,
+      "model_key": "gpt-4o",
+      "cases_unique": 10,
+      "case_majority": 7,
+      "case_all_ok": 6,
+      "misses": [
+        {
+          "event_id": "evt-2026-12-14-001",
+          "expected": "actionable_request",
+          "got": "capability_already_present"
+        },
+        {
+          "event_id": "evt-2026-12-14-001",
+          "expected": "actionable_request",
+          "got": "capability_already_present"
+        },
+        {
+          "event_id": "evt-2026-12-14-001",
+          "expected": "actionable_request",
+          "got": "capability_already_present"
+        },
+        {
+          "event_id": "evt-2026-12-14-003",
+          "expected": "actionable_request",
+          "got": "capability_already_present"
+        },
+        {
+          "event_id": "evt-2026-12-14-003",
+          "expected": "actionable_request",
+          "got": "capability_already_present"
+        },
+        {
+          "event_id": "evt-2026-12-14-003",
+          "expected": "actionable_request",
+          "got": "capability_already_present"
+        },
+        {
+          "event_id": "evt-2026-12-14-004",
+          "expected": "actionable_request",
+          "got": "capability_already_present"
+        },
+        {
+          "event_id": "evt-2026-12-14-004",
+          "expected": "actionable_request",
+          "got": "capability_already_present"
+        },
+        {
+          "event_id": "evt-2026-12-14-004",
+          "expected": "actionable_request",
+          "got": "capability_already_present"
+        },
+        {
+          "event_id": "evt-2026-12-14-008",
+          "expected": "quiet_hours",
+          "got": "previously_rejected"
+        }
+      ]
+    }
+  ],
+  "paths": {
+    "comparison": "docs/traces/openai-eval/20261216-113905-judge/COMPARISON.md",
+    "prompt": "docs/traces/openai-eval/20261216-113905-judge/prompt-system.md",
+    "traces": {
+      "gpt-4o-mini": "docs/traces/openai-eval/20261216-113905-judge/gpt-4o-mini/trace.jsonl",
+      "gpt-4o": "docs/traces/openai-eval/20261216-113905-judge/gpt-4o/trace.jsonl"
+    }
+  }
+}

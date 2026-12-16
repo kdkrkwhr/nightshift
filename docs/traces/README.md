@@ -6,6 +6,7 @@
 
 - 각 실행 폴더: `trace.md`(사람이 읽는 표) · `trace.json`(전체 메시지·도구 인자·검증 결과·승인·sha256 변화)
 - 요약 표: [`../TRACES.md`](../TRACES.md) (9건) · 원본 인덱스: [`index.json`](index.json)
+- OpenAI 실모델로 같은 케이스를 돌린 평가 trace(정확도·토큰·비용·응답 시간 비교)는 [`openai-eval/`](openai-eval/README.md) 에 있습니다.
 
 ## 9건 한눈에
 

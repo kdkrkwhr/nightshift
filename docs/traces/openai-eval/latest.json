@@ -1,0 +1,44 @@
+{
+  "judge": {
+    "dir": "docs/traces/openai-eval/20261216-113905-judge",
+    "mode": "live",
+    "finished_at": "2026-12-16T11:40:09+09:00",
+    "models": [
+      {
+        "model": "gpt-4o-mini",
+        "accuracy": "14/30",
+        "usd": 0.012142,
+        "input_tokens": 74766,
+        "output_tokens": 1542
+      },
+      {
+        "model": "gpt-4o",
+        "accuracy": "20/30",
+        "usd": 0.201001,
+        "input_tokens": 74766,
+        "output_tokens": 1409
+      }
+    ]
+  },
+  "agent": {
+    "dir": "docs/traces/openai-eval/20261216-113905-agent",
+    "mode": "live",
+    "finished_at": "2026-12-16T12:04:15+09:00",
+    "models": [
+      {
+        "model": "gpt-4o",
+        "accuracy": "7/10",
+        "usd": 0.66955,
+        "input_tokens": 245196,
+        "output_tokens": 5656
+      },
+      {
+        "model": "gpt-4o-mini",
+        "accuracy": "6/10",
+        "usd": 0.041275,
+        "input_tokens": 260577,
+        "output_tokens": 3646
+      }
+    ]
+  }
+}

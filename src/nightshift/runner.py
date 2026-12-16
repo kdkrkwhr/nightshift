@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import time
 from datetime import datetime
@@ -166,8 +167,11 @@ def _finalize(runtime: RunRuntime, *, fallback: str = "failed") -> None:
     )
 
 
-def _invoke(handle: AgentHandle, runtime: RunRuntime, payload: Any) -> dict:
-    config = {"configurable": {"thread_id": runtime.record.thread_id}, "recursion_limit": 80}
+def _invoke(handle: AgentHandle, runtime: RunRuntime, payload: Any, callbacks: list[Any] | None = None) -> dict:
+    limit = int(os.environ.get("NIGHTSHIFT_RECURSION_LIMIT", "80"))
+    config: dict[str, Any] = {"configurable": {"thread_id": runtime.record.thread_id}, "recursion_limit": limit}
+    if callbacks:
+        config["callbacks"] = callbacks
     started = time.perf_counter()
     result = handle.agent.invoke(payload, config)
     runtime.log("phase", f"LangGraph 실행 {time.perf_counter() - started:.2f}s")
@@ -181,6 +185,7 @@ def handle_event(
     decide: str | None = None,
     comment: str = "",
     decided_by: str = "cli",
+    callbacks: list[Any] | None = None,
 ) -> RunRuntime:
     settings.ensure_dirs()
     event = resolve_head(event, settings.repo_path)
@@ -226,7 +231,7 @@ def handle_event(
 
     handle = build_agent(runtime, settings)
     try:
-        result = _invoke(handle, runtime, {"messages": [HumanMessage(content=build_prompt(runtime))]})
+        result = _invoke(handle, runtime, {"messages": [HumanMessage(content=build_prompt(runtime))]}, callbacks)
         _record_messages(runtime, result.get("messages", []))
         interrupt = result.get("__interrupt__")
         if interrupt:
@@ -246,7 +251,7 @@ def handle_event(
         handle.close()
 
     if runtime.record.status == "awaiting_approval" and decide:
-        return resume_run(settings, runtime.run_dir, decide, comment, decided_by)
+        return resume_run(settings, runtime.run_dir, decide, comment, decided_by, callbacks)
     return runtime
 
 
@@ -256,6 +261,7 @@ def resume_run(
     decision: str,
     comment: str = "",
     decided_by: str = "cli",
+    callbacks: list[Any] | None = None,
 ) -> RunRuntime:
     if decision not in {"approve", "reject"}:
         raise ValueError("decision 은 approve 또는 reject 입니다.")
@@ -275,7 +281,7 @@ def resume_run(
             {"type": decision, **({"message": comment} if comment else {})}
             for _ in runtime.record.approval_actions
         ] or [{"type": decision}]
-        result = _invoke(handle, runtime, Command(resume={"decisions": decisions}))
+        result = _invoke(handle, runtime, Command(resume={"decisions": decisions}), callbacks)
         _record_messages(runtime, result.get("messages", []))
         interrupt = result.get("__interrupt__")
         if interrupt:

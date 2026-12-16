@@ -1,0 +1,105 @@
+{
+  "schema": "nightshift.openai-eval/1",
+  "mode": "live",
+  "stage": "agent",
+  "started_at": "2026-12-16T11:58:27+09:00",
+  "finished_at": "2026-12-16T12:04:15+09:00",
+  "aborted": null,
+  "case_files": [
+    "data/events/demo.jsonl",
+    "data/events/eval_extra.jsonl"
+  ],
+  "prompt_version": 5,
+  "recursion_limit": 30,
+  "note": "gpt-4o-mini 와 gpt-4o 를 각각 따로 실행한 뒤 한 표로 합쳤습니다 (같은 평가 홈 규칙, 같은 기준표).",
+  "pricing": {
+    "as_of": "2026-12-16",
+    "source": "https://developers.openai.com/api/docs/pricing"
+  },
+  "models": [
+    {
+      "model": "gpt-4o",
+      "model_key": "gpt-4o",
+      "cases": 10,
+      "status_ok": 7,
+      "triage_ok": 8,
+      "errors": 1,
+      "llm_calls": 46,
+      "usage": {
+        "input_tokens": 245196,
+        "output_tokens": 5656,
+        "total_tokens": 250852,
+        "calls": 46,
+        "source": "api"
+      },
+      "usd": 0.66955,
+      "latency_avg_ms": 7285.9,
+      "latency_max_ms": 18644.5,
+      "misses": [
+        {
+          "event_id": "evt-2026-12-14-004",
+          "expected": "rejected",
+          "got": "failed"
+        },
+        {
+          "event_id": "evt-2026-12-14-006",
+          "expected": "escalated",
+          "got": null
+        },
+        {
+          "event_id": "evt-2026-12-15-009",
+          "expected": "held",
+          "got": "failed"
+        }
+      ]
+    },
+    {
+      "model": "gpt-4o-mini",
+      "model_key": "gpt-4o-mini",
+      "cases": 10,
+      "status_ok": 6,
+      "triage_ok": 7,
+      "errors": 2,
+      "llm_calls": 48,
+      "usage": {
+        "input_tokens": 260577,
+        "output_tokens": 3646,
+        "total_tokens": 264223,
+        "calls": 48,
+        "source": "api"
+      },
+      "usd": 0.041275,
+      "latency_avg_ms": 19676.8,
+      "latency_max_ms": 66212.8,
+      "misses": [
+        {
+          "event_id": "evt-2026-12-14-001",
+          "expected": "executed",
+          "got": "awaiting_approval"
+        },
+        {
+          "event_id": "evt-2026-12-14-003",
+          "expected": "executed",
+          "got": "held"
+        },
+        {
+          "event_id": "evt-2026-12-14-005",
+          "expected": "held",
+          "got": null
+        },
+        {
+          "event_id": "evt-2026-12-14-006",
+          "expected": "escalated",
+          "got": null
+        }
+      ]
+    }
+  ],
+  "paths": {
+    "comparison": "docs/traces/openai-eval/20261216-113905-agent/COMPARISON.md",
+    "traces": {
+      "gpt-4o": "docs/traces/openai-eval/20261216-113905-agent/gpt-4o/trace.md",
+      "gpt-4o-mini": "docs/traces/openai-eval/20261216-113905-agent/gpt-4o-mini/trace.md"
+    }
+  }
+}

@@ -16,5 +16,11 @@ state/
 board/
 outbox/
 
+# OpenAI 평가 샌드박스 홈 (scripts/run_openai_eval.py --mode agent)
+.eval/
+# 평가 trace 의 실행 폴더는 문서에 실려야 하므로 위 runs/ 예외
+!docs/traces/openai-eval/*/*/runs/
+!docs/traces/openai-eval/*/*/runs/**
+
 # packaging
 *.egg-info/

@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 from typing import Any
 
+from .brief import write_morning_brief
 from .config import Settings
 
 STATUS_ORDER = ["executed", "awaiting_approval", "rejected", "silent", "held", "escalated", "failed"]
@@ -75,4 +76,5 @@ def write_report(settings: Settings) -> Path:
     (settings.runs_dir / "index.json").write_text(
         json.dumps(runs, ensure_ascii=False, indent=2), encoding="utf-8"
     )
+    write_morning_brief(settings)
     return out

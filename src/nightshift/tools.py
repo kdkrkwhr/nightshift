@@ -16,6 +16,7 @@ from typing import Any
 
 from langchain_core.tools import tool
 
+from .authoring.pull_request import render_pr_body
 from .authoring.spec import PlanError, render_spec, validate_plan
 from .authoring.workorder import render_review_card, render_workorder
 from .bridge import agenthub, specforge
@@ -352,14 +353,15 @@ def build_tools(rt: RunRuntime) -> list[Any]:
 
     @tool
     def prepare_pull_request(title: str, body: str = "") -> str:
-        """[승인 필요] PR 본문과 파일 목록을 outbox 에 초안으로 만든다. push 는 하지 않는다(dry-run)."""
+        """[승인 필요] PR 초안을 outbox 에 만든다: pr-*.json(기계용)과 pr-*.md(붙여넣을 본문). push 는 하지 않는다(dry-run)."""
         files = [_planned_destination(rt)] if _planned_destination(rt) else []
+        branch = f"nightshift/{rt.record.run_id}"
         payload = {
             "dry_run": True,
             "run_id": rt.record.run_id,
             "event_id": rt.event.id,
             "base": "main",
-            "branch": f"nightshift/{rt.record.run_id}",
+            "branch": branch,
             "title": title,
             "body": body or rt.plan.get("objective", ""),
             "files": files,
@@ -368,21 +370,59 @@ def build_tools(rt: RunRuntime) -> list[Any]:
         outbox = settings.outbox_dir
         outbox.mkdir(parents=True, exist_ok=True)
         path = outbox / f"pr-{rt.record.run_id}.json"
+        body_path = outbox / f"pr-{rt.record.run_id}.md"
+
+        verification = rt.verification[-1] if rt.verification else None
+        commands = [
+            item["command"]
+            for item in cached_scan().get("verification", {}).get("commands", [])
+            if item.get("command")
+        ]
+        body_markdown = render_pr_body(
+            title=title,
+            summary=body or rt.plan.get("objective", ""),
+            spec_path=files[0] if files else rt.record.artifacts.get("spec_draft", ""),
+            files=files,
+            verification=(
+                {"verdict": verification.verdict, "score": verification.score} if verification else None
+            ),
+            risk=rt.triage.risk,
+            plan=rt.plan,
+            commands=commands,
+            event_id=rt.event.id,
+            run_id=rt.record.run_id,
+            branch=branch,
+            base=payload["base"],
+        )
+        try:
+            payload["body_file"] = str(body_path.relative_to(settings.project_root))
+        except ValueError:
+            payload["body_file"] = str(body_path)
+
         before = sha256_file(path)
         path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+        body_path.write_text(body_markdown, encoding="utf-8")
         rt.effects.append(
             Effect(
                 kind="prepare_pull_request",
                 target=str(path.relative_to(settings.project_root)),
-                detail="PR 초안 생성 (push 없음, dry-run)",
+                detail="PR 초안 생성 (outbox/pr-*.json, outbox/pr-*.md, push 없음, dry-run)",
                 sha256_before=before,
                 sha256_after=sha256_file(path),
                 dry_run=True,
             )
         )
         rt.artifact("pr_draft", path)
+        rt.artifact("pr_body", body_path)
         rt.sync()
-        return _dumps({"pr_draft": str(path), "dry_run": True, "files": payload["files"]})
+        return _dumps(
+            {
+                "pr_draft": str(path),
+                "pr_body": str(body_path),
+                "dry_run": True,
+                "files": payload["files"],
+            }
+        )
 
     # ----------------------------------------------------------------- declaration
     @tool

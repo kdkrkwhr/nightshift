@@ -57,4 +57,7 @@ step "12. 이벤트 009 · 다음 날 아침 같은 유형 → 지난번 거절 
 step "13. 실행 기록 표"
 "${NS[@]}" report
 
-printf '\n상세 trace: runs/<run_id>/trace.md · 실행 요약: docs/TRACES.md\n'
+step "14. 아침 요약 (승인 대기·침묵·보류 사유·생성된 파일)"
+"${NS[@]}" brief
+
+printf '\n상세 trace: runs/<run_id>/trace.md · 실행 요약: docs/TRACES.md · 아침 요약: MORNING_BRIEF.md\n'

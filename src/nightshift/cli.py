@@ -6,6 +6,7 @@
     nightshift approve evt-2026-12-14-001 --comment "…"
     nightshift reject  evt-2026-12-14-004 --comment "…"
     nightshift pending
+    nightshift brief
     nightshift report
     nightshift doctor
 """
@@ -18,6 +19,7 @@ import shutil
 import sys
 from pathlib import Path
 
+from .brief import write_morning_brief
 from .config import Settings, load_settings
 from .events import EventStreamError, find_event, load_events
 from .report import render_table, write_report
@@ -67,6 +69,9 @@ def _reset(settings: Settings) -> None:
     for path in (settings.runs_dir, settings.state_dir, settings.board_dir, settings.outbox_dir):
         if path.exists():
             shutil.rmtree(path)
+    brief = settings.project_root / "MORNING_BRIEF.md"
+    if brief.exists():
+        brief.unlink()
     settings.ensure_dirs()
 
 
@@ -147,6 +152,13 @@ def cmd_report(settings: Settings, args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_brief(settings: Settings, args: argparse.Namespace) -> int:
+    path = write_morning_brief(settings)
+    print(path.read_text(encoding="utf-8"))
+    print(f"아침 요약: {path}")
+    return 0
+
+
 def cmd_doctor(settings: Settings, args: argparse.Namespace) -> int:
     import importlib.metadata as metadata
 
@@ -211,6 +223,7 @@ def build_parser() -> argparse.ArgumentParser:
     reject.add_argument("--by", default="cli")
 
     sub.add_parser("pending", help="승인 대기 중인 실행")
+    sub.add_parser("brief", help="아침 요약 MORNING_BRIEF.md 를 다시 만들고 출력한다")
     sub.add_parser("report", help="실행 기록 표와 docs/TRACES.md 를 만든다")
     sub.add_parser("doctor", help="환경 점검")
     return parser
@@ -233,6 +246,8 @@ def main(argv: list[str] | None = None) -> int:
             return cmd_decide(settings, args, "reject")
         if args.command == "pending":
             return cmd_pending(settings, args)
+        if args.command == "brief":
+            return cmd_brief(settings, args)
         if args.command == "report":
             return cmd_report(settings, args)
         if args.command == "doctor":

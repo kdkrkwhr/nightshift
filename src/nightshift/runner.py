@@ -14,6 +14,7 @@ from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, ToolMe
 from langgraph.types import Command
 
 from .agent.build import AgentHandle, build_agent, build_prompt
+from .brief import write_morning_brief
 from .config import Settings
 from .events import find_event, resolve_head
 from .models import TERMINAL_STATUSES, Event, RunRecord, now_iso
@@ -165,6 +166,7 @@ def _finalize(runtime: RunRuntime, *, fallback: str = "failed") -> None:
             "updated_at": runtime.record.updated_at,
         }
     )
+    write_morning_brief(runtime.settings)
 
 
 def _invoke(handle: AgentHandle, runtime: RunRuntime, payload: Any, callbacks: list[Any] | None = None) -> dict:
@@ -209,6 +211,7 @@ def handle_event(
                 "updated_at": runtime.record.updated_at,
             }
         )
+        write_morning_brief(settings)
         return runtime
 
     _stage_attachments(runtime)
@@ -250,8 +253,10 @@ def handle_event(
     finally:
         handle.close()
 
-    if runtime.record.status == "awaiting_approval" and decide:
-        return resume_run(settings, runtime.run_dir, decide, comment, decided_by, callbacks)
+    if runtime.record.status == "awaiting_approval":
+        write_morning_brief(settings)
+        if decide:
+            return resume_run(settings, runtime.run_dir, decide, comment, decided_by, callbacks)
     return runtime
 
 
@@ -289,6 +294,7 @@ def resume_run(
             runtime.record.status = "awaiting_approval"
             runtime.sync()
             runtime.write_trace()
+            write_morning_brief(settings)
             return runtime
     finally:
         handle.close()
@@ -332,6 +338,7 @@ def resume_run(
             "updated_at": runtime.record.updated_at,
         }
     )
+    write_morning_brief(settings)
     return runtime
 
 

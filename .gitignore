@@ -15,6 +15,7 @@ runs/
 state/
 board/
 outbox/
+MORNING_BRIEF.md
 
 # OpenAI 평가 샌드박스 홈 (scripts/run_openai_eval.py --mode agent)
 .eval/

@@ -1,6 +1,6 @@
 # Task Specification: partial refund v2 (amount required, v2 router)
 
-> nightshift · specforge 검증 루프 · target: pulse-ledger · generated: 2026-12-14
+> nightshift · specforge 검증 루프 · target: pulse-ledger · generated: 2026-12-17
 >
 > 이 문서는 저장소 원문과 specforge 스캔 결과에 근거합니다. 각 주장은 `path:line` 근거 또는
 > 가정 항목 중 하나로만 표기합니다.
@@ -13,7 +13,7 @@
 
 **정렬된 목표:** 제품 요구를 바로 실행 가능한 스펙으로 바꿔 개발 병목을 줄인다 — 이 작업은 그 목표에 직접 기여합니다.
 
-요청 원문: "초안 확인했습니다. 두 가지 정정이 필요합니다. (1) 부분 환불은 금액 인자를 필수로 받아야 합니다. (2) API는 기존 api.py가 아니라 신규 v2 라우터로 분리해 주세요." — 표에 적힌 파일 밖은 수정하지 않는다.
+요청 원문: "@kdkrkwhr 초안 확인했습니다. 두 가지 정정이 필요합니다. (1) 부분 환불은 금액 인자를 필수로 받아야 합니다. (2) API는 기존 api.py가 아니라 신규 v2 라우터로 분리해 주세요." — 표에 적힌 파일 밖은 수정하지 않는다.
 
 **Non-goals**
 

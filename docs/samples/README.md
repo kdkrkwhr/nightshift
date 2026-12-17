@@ -13,7 +13,9 @@
 | `artifacts/spec-2026-12-14-lock-refresh.md` | 보호 파일(lock) 변경용 스펙 — 적용되지 않고 보류된 산출물 |
 | `artifacts/card-NS-001.md`, `card-NS-002.md` | Agent Hub 칸반에 올라간 작업지시서 |
 | `artifacts/board.json` | 승인 후의 보드 상태 (거절 건은 카드가 없다) |
-| `artifacts/pr-draft-sample.json` | push 하지 않는 PR 초안(`dry_run: true`) |
+| `artifacts/pr-draft-sample.json` | push 하지 않는 PR 초안(`dry_run: true`, `body_file` 포함) |
+| `artifacts/pr-body-sample.md` | GitHub PR 본문에 바로 붙여넣거나 `gh pr create --body-file`에 넣는 본문 |
+| `artifacts/morning-brief-sample.md` | 출근해서 보는 아침 요약 `MORNING_BRIEF.md` (승인 대기, 침묵·보류 사유, 생성된 파일) |
 | `artifacts/question-evt-2026-12-14-005.md` | 범위 불명 요청에 대해 남긴 질문 1개 |
 | `artifacts/question-evt-2026-12-14-008.md` | 조용한 시간(선호) 때문에 보류한 밤 요청의 질문 |
 

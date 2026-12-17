@@ -1,13 +1,14 @@
 {
   "dry_run": true,
-  "run_id": "run-20261214-175912-001",
+  "run_id": "run-20261217-093936-001",
   "event_id": "evt-2026-12-14-001",
   "base": "main",
-  "branch": "nightshift/run-20261214-175912-001",
+  "branch": "nightshift/run-20261217-093936-001",
   "title": "[nightshift] 부분 환불 기능이 필요합니다. 송금 전체가 아니라 일부 금액만 되돌릴 수 있어야 하고, 원 거래 기록은 그대",
   "body": "부분 환불 스펙과 작업지시서입니다. v1 응답 필드는 동결 유지했습니다.",
   "files": [
     "specs/2026-12-14-partial-refund.md"
   ],
-  "created_at": "2026-12-14T17:59:13+09:00"
+  "created_at": "2026-12-17T09:39:38+09:00",
+  "body_file": "outbox/pr-run-20261217-093936-001.md"
 }

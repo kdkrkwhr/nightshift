@@ -1,7 +1,7 @@
 # Task Specification: partial refund v2 (amount required, v2 router)
 
 - 이벤트: `evt-2026-12-14-003`
-- 실행(run): `run-20261214-175915-003`
+- 실행(run): `run-20261217-093941-003`
 - 스펙: `specs/2026-12-14-partial-refund-v2.md`
 - 검증: **PASS 100/100** (specforge)
 - 위험도: **low**
